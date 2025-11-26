@@ -201,7 +201,6 @@ XSD-схема на входе	Input XSD schema
 По заданным долям	By given quotas
 Вне списка	Not listed
 Количество пропусков	Null count
-Заполнение пропусков	Imputation
 Принудительное включение	Enter
 Пошаговое включение	Forward
 Пошаговое включение/исключение	Stepwise
