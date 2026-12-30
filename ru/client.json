@@ -20,6 +20,35 @@
   "admin/CustomSettings": {
     "TestValue": "Тестировать"
   },
+  "admin/EmailAuthTestForm": {
+    "AuthFailed": "Ошибка аутентификации на SMTP сервере",
+    "AuthResult": "Результат тестирования",
+    "AuthSuccess": "Аутентификация на SMTP сервере произошла успешно",
+    "AuthTest": "Попытка аутентификации"
+  },
+  "admin/EmailSendTestForm": {
+    "ErrSendTestEmail": "Не удалось отправить тестовое письмо электронной почты.\n{0}",
+    "SendTestEmail": "Тестовое письмо отправлено, проверьте почту по адресам указанным в поле 'Кому'.\n{0}",
+    "TestEmail_Message": "Это тестовое письмо от Loginom.\nЕсли вы его получили, настройки отправки электронной почты работают корректно.",
+    "TestEmail_Subject": "Тестовое письмо от Loginom"
+  },
+  "admin/EmailSettings": {
+    "ConnectionSecurity": "Безопасность соединения",
+    "DirtySettings": "Настройки не сохранены перед тестированием",
+    "EmailAuthTestLabel": "Тестирование аутентификации",
+    "EmailAuthTestValue": "Тестировать",
+    "EmailFrom": "От кого",
+    "EmailSendTestLabel": "Отправка тестового Email",
+    "EmailSendTestValue": "Проверить отправку",
+    "EmptyParam": "Задан пустой '{0}'",
+    "ErrorParams": "Ошибки в параметрах настройки Email:",
+    "NoCheckCertificate": "Не проверять сертификат сервера",
+    "NotEmail": "Поле '{0}' пустое или не является адресом электронной почты",
+    "Pass": "Пароль",
+    "Port": "Порт сервера электронной почты",
+    "ServerAddr": "Сервер электронной почты (SMTP)",
+    "User": "Имя пользователя"
+  },
   "admin/LDAPSettings": {
     "AccountAuth": "Служебная учётная запись: аутентификация",
     "ConnectionSecurity": "Безопасность соединения",
@@ -48,11 +77,37 @@
     "UserFullName": "Полное имя пользователя: {0}",
     "UserFullNameNotFound": "Полное имя пользователя не определено"
   },
+  "admin/LLMSettings": {
+    "ApiToken": "API-токен",
+    "BaseUrl": "Базовый URL",
+    "ConnectionPreset": "Шаблон подключения",
+    "ContextWindowTokens": "Размер контекстного окна модели",
+    "DirtySettings": "Настройки не сохранены",
+    "EmptyParam": "Параметр \"{0}\" не может быть пустым",
+    "Enabled": "Включить интеграцию с ИИ",
+    "ErrGetModels": "Ошибка при получении списка моделей с сервера",
+    "ErrorParams": "Ошибка параметров",
+    "LLMConnectionLocale": "ru",
+    "MaxTokens": "Максимальное количество токенов в ответе",
+    "Model": "Название модели",
+    "NoCheckCertificate": "Не проверять сертификат сервера",
+    "Provider": "Тип API",
+    "ReasoningEffort": "Уровень рассуждения",
+    "Scope": "GigaChat OAuth scope",
+    "SelectPreset": "Выбрать...",
+    "SendRealData": "Разрешить передачу реальных данных в LLM",
+    "Temperature": "Степень вариативности (Температура)",
+    "TestLabel": "Подключение к LLM",
+    "TestSuccess": "Подключение к LLM успешно",
+    "TestTitle": "Тестирование подключения к LLM",
+    "TimeoutMS": "Тайм-аут запроса (мс)"
+  },
   "admin/OpenIDSettings": {
     "AllowUsersWithoutRole": "Разрешать вход пользователям без роли",
     "AuthEndpoint": "URL точки аутентификации",
     "AutoGetToken": "Автоматическое получение токена",
     "ClaimsToVariables": "Клеймы, извлекаемые в переменные",
+    "ClientAuthMethod": "Метод аутентификации клиента",
     "DefaultUserRole": "Роль нового пользователя",
     "DirtySettings": "Настройки не сохранены перед тестированием",
     "EmptyParam": "Задан пустой {0}",
@@ -62,14 +117,18 @@
     "NoClaimsToVariables": "Нет извлекаемых клеймов",
     "NoFoldersClaim": "Нет назначения прав на папки",
     "NoRoleMapping": "Нет назначения ролей",
+    "NoSecretsClaim": "Нет назначения прав на секреты",
     "NotURL": "{0} пустой или не является URL",
     "OpenIDClient": "Идентификатор клиента",
     "OpenIDProviderName": "Текст кнопки входа",
     "OpenIDScope": "Область действия",
     "OpenIDSecret": "Ключ клиента",
     "OpenIDTestLabel": "Тестирование аутентификации",
+    "ReadOnlyFoldersClaim": "Клейм списка папок только для чтения",
     "RedirectURI": "Адрес клиента",
+    "ResponseMode": "Формат ответа",
     "RolesClaim": "Клейм списка ролей",
+    "SecretsClaim": "Клейм списка общих секретов",
     "TokenEndpoint": "URL запроса токена",
     "UpdateUserName": "Обновлять полное имя пользователя",
     "UpdateUserRole": "Обновлять роль пользователя",
@@ -80,7 +139,10 @@
     "UserRoleNameMap": "Список имен ролей"
   },
   "admin/OpenIDTestForm": {
-    "AuthCodeError": "Ошибка получения кода аутентификации"
+    "AuthCodeError": "Ошибка получения кода аутентификации",
+    "AuthRequest": "Запрос аутентификации",
+    "TokenRequest": "Запрос токена",
+    "TokenResponse": "Ответ на запрос токена"
   },
   "admin/PasswordPolicySettings": {
     "Digits": "Количество цифр",
@@ -95,7 +157,15 @@
   "admin/ServerSettingsForm": {
     "AdminLoginForbidTip": "Внимание! При наличии незакрытой сессии администратора невозможно будет осуществить вход с этого же аккаунта",
     "AdminMultiSessionRestriction": "Ограничение мультисессионности для администраторов",
+    "AllocatorLimit": "Лимит аллокатора",
+    "AllocatorRAMLimitDecreaseAfterRestart": "Лимит памяти аллокатора будет уменьшен после перезапуска.",
+    "AllocatorRAMLimitMB": "Лимит памяти аллокатора",
+    "AllocatorRAMLimitRatio": "Лимит памяти аллокатора (доля от RAM)",
     "AllowAnyURLs": "Любые URL",
+    "AllowedOrigins": "Разрешённые значения заголовка Origin",
+    "AllowedOriginsFormTitle": "Разрешённые значения заголовка Origin при подключении к WebSocket",
+    "AllowedOriginsFromCertificate": "Получать значения Origin из сертификата",
+    "AllowedOriginsFromCertificateTip": "Внимание! При использовании данной опции необходимо в параметрах подключения указать существующий файл сертификата",
     "AlwaysVerifyHTTPSCerts": "Всегда проверять сертификаты HTTPS",
     "AlwaysVerifySSLCerts": "Всегда проверять все сертификаты",
     "AppSettings": "Параметры приложения",
@@ -109,6 +179,7 @@
     "DenyLinkURLs": "Формирование ссылок запрещено",
     "DirectorySettings": "Папки",
     "DisableUserMultiSession": "Запрет мультисессионности для пользователей",
+    "EmailSettings": "Параметры Email",
     "FailedLoginCountLimit": "Лимит попыток ввода пароля",
     "FailedLoginTimeout": "Тайм-аут ввода пароля (сек)",
     "FileModeAllUsers": "все",
@@ -120,9 +191,10 @@
     "ImageURLsFormTitle": "URL префиксы, с которых разрешена загрузка изображений для Markdown",
     "InvalidUnixMode": "Значение должно быть восьмеричным числом от 000 до 777",
     "LDAPSettings": "Параметры LDAP",
-    "Limit": "Лимит",
+    "Limit": "Лимит ОС",
     "LinkURLs": "URL для формирования ссылок",
     "LinkURLsFormTitle": "URL префиксы, которые могут быть использованы для ссылок в Markdown",
+    "LLMSettings": "Параметры LLM",
     "Locale": "Локаль",
     "LogFileMaxIndex": "Количество резервных файлов",
     "LogFileMaxSize": "Максимальный размер файла",
@@ -132,8 +204,10 @@
     "LoggerSettings": "Параметры логирования",
     "LogRowCount": "Логировать количество строк при активации узла",
     "LogType": "Тип логирования",
+    "MaxBackupPointsPerPackage": "Максимальное количество точек восстановления (на пакет)",
     "MaxSchedulerHistoryDays": "Хранение истории планировщика (дней)",
     "MinLogLevel": "Уровень логирования",
+    "MountUserHomeDirs": "Личные папки для каждого пользователя",
     "MsgNewLocaleAfterRestart": "Новая локаль будет применена после перезапуска.",
     "NeedDN": "Разрешать доменные имена",
     "NeedPackageName": "Логировать имя пакета у узла",
@@ -149,9 +223,9 @@
     "PreferOpenSSLOverSChannelForHTTPS": "OpenSSL приоритетнее SChannel для HTTPS",
     "ProhibitReconnectChangeIP": "Переподключаться только с текущего IP",
     "PublishedPackagesUpdatePeriod": "Период проверки изменения веб-сервисов (сек)",
-    "RAMLimit": "Максимум используемой памяти",
-    "RAMLimitDecreaseAfterRestart": "Лимит используемой памяти будет уменьшен после перезапуска.",
-    "RAMLimitRatio": "Доля используемой памяти",
+    "RAMLimit": "Лимит памяти ОС",
+    "RAMLimitDecreaseAfterRestart": "Лимит памяти ОС будет уменьшен после перезапуска.",
+    "RAMLimitRatio": "Лимит памяти ОС (доля от RAM)",
     "ReconnectRequiresAuth": "Требовать аутентификацию при переподключении",
     "SecuritySettings": "Параметры безопасности",
     "ServerSettings": "Параметры сервера",
@@ -225,6 +299,7 @@
   },
   "admin/UserListForm": {
     "AllowDBPasswordSaveTitle": "Сохранение пароля к БД",
+    "AllowPersonalSecretsTitle": "Личные секреты",
     "AllowPublishTitle": "Публикация пакетов",
     "AuthModeTitle": "Аутентификация",
     "BlockedTitle": "Заблокирован",
@@ -278,8 +353,13 @@
     "ErrSelectedVendorLocked": "Невозможно удалить компонент \"{0}\". Некоторые из производных узлов в данный момент заблокированы.",
     "NotFoundBaseNodePrompt": "В открытых пакетах не найден связанный узел:\n{0}\n\nПопробовать открыть пакет?",
     "NotFoundNodeFmt": "В пакете \"{0}\" не удалось найти узел с GUID={1}",
+    "NotFoundVendorFmt": "В пакете \"{0}\" не удалось найти производный компонент с GUID={1}",
+    "NotFoundVendorPrompt": "В открытых пакетах не найден связанный производный компонент:\n{0}\n\nПопробовать открыть пакет?",
     "Open": "Открыть",
     "PackageNamePrefix": "Пакет"
+  },
+  "app/ConfigureBatchProcModesForm": {
+    "BatchBackupCaption": "Настройка режима активации узла \"{0}\""
   },
   "app/ConfigureDerivedVendorForm": {
     "AddBtnText": "Добавить",
@@ -364,6 +444,9 @@
     "ErrNoPackageToSave": "Нет пакета для сохранения.",
     "ErrOpenReadOnlyPackage": "Пакет \"{0}\" открыт только на чтение, потому что он уже открыт другим пользователем, либо к файлу есть доступ только на чтение. Сохранение возможно только под другим именем.",
     "ErrSaveReadOnlyPackage": "Нельзя сохранить пакет \"{0}\", открытый только на чтение, без изменения имени",
+    "MsgAllPackagesSave": "Все пакеты сохранены.",
+    "MsgPackageSave": "Пакет \"{0}\" сохранён.",
+    "MsgPackageSaveAs": "Пакет \"{0}\" сохранён в файл \"{1}\".",
     "NoRightsToCreatePackages": "У пользователя \"{0}\" нет прав для создания пакетов",
     "NoRightsToOpenPackages": "У пользователя \"{0}\" нет прав для открытия пакетов"
   },
@@ -377,6 +460,7 @@
     "ConfirmDeleteFavoriteFolder": "Не удалось найти папку \"{0}\".\nВозможно, она была переименована, перемещена или удалена.\n\nВы хотите удалить её из списка избранных?",
     "ConnectionDisplayNameDefault": "Подключение",
     "Connections": "Подключения",
+    "Editor": "Структура ХД",
     "ErrCannotClosePackage": "Не удалось закрыть пакет. Пакет содержит активные процессы, которые не завершились в течение тайм-аута.",
     "ErrInstanceAlreadyExist": "Идентификатору уже сопоставлен визуальный узел",
     "ErrInstanceNotFound": "Для идентификатора не существует сопоставленного визуального узла",
@@ -397,6 +481,8 @@
     "Remove": "Удалить",
     "Reports": "Отчеты",
     "Scheduler": "Планировщик",
+    "SecretVault": "Секреты",
+    "SecretVaultAdmin": "Общие секреты",
     "ServiceInputPorts": "Служебные входные порты",
     "ServiceOutputPorts": "Служебные выходные порты",
     "SharedDirectories": "Общие папки",
@@ -435,13 +521,17 @@
     "AddNewLoop": "Добавить узел Цикл в сценарий",
     "AddNewNode": "Добавить узел в сценарий",
     "AddSchedulerJobByNode": "Добавить задачу в планировщик...",
+    "AlignBackupCaption": "Выравнивание узлов",
     "AnnotationEditorTabTitle": "Заметка (markdown)",
     "AnnotationEditorWindowTitle": "Редактирование заметки",
     "Annotations": "Заметки: {0}",
+    "AnnotationStyleBackupCaption": "Изменение стиля заметки",
     "AutogenerateNodeTitles": "Сгенерировать автоматические метки",
+    "AutoLayoutBackupCaption": "Автоматическое упорядочивание узлов",
     "CancelOperation": "Отменить операцию",
     "CantFindGenericModelNode": "Узел подмодели не найден",
     "CantFindSourceNode": "Невозможно найти исходный узел",
+    "CantFindSourceVendor": "Невозможно найти исходный компонент",
     "CloneNode": "Клонировать узел",
     "CommentEditorTabTitle": "Комментарий (markdown)",
     "CommentEditorWindowTitle": "Редактирование комментария",
@@ -454,6 +544,8 @@
     "ConfigurePort": "Настроить порт...",
     "ConfirmCreatingAnotherDerivedVendor": "У данного узла уже существует производный компонент \"{0}\".\nВы действительно хотите создать ещё один компонент?",
     "CopyNode": "Копировать узел",
+    "CreateNodeContainerBackupCaption": "Добавление узла \"{0}\"",
+    "CursorMode": "Режим выбора объекта",
     "CutNode": "Вырезать узел",
     "DeactivateAllSubNodes": "Деактивировать все подузлы",
     "DeactivateCurrent": "Деактивировать узел",
@@ -482,10 +574,14 @@
     "GoToConnections": "Перейти к подключениям",
     "GoToDerivedVendor": "Перейти к производному компоненту",
     "GoToDerivedVendors": "Перейти к производным компонентам",
+    "GroupDeleteContainerBackupCaption": "Удаление группы элементов",
+    "GroupMoveBackupCaption": "Перемещение группы узлов",
     "HideControlVariablesPorts": "Скрыть порт управляющих переменных",
     "Links": "Связи: {0}",
     "LockedIconTooltip": "Узел блокируется во время выполнения или настройки",
     "LogRowCount": "Логировать количество строк",
+    "LogRowCountToggleBackupCaption": "Изменение логирования количества строк у узла \"{0}\"",
+    "NavigationMode": "Режим навигации по сценарию",
     "NodeBatchMode": "Настроить режим активации узла...",
     "NodeIsLocked": "Узел заблокирован, изменить комментарий нельзя",
     "Nodes": "Узлы: {0}",
@@ -497,7 +593,7 @@
     "NodeVisibilityPublic": "видимость во всех пакетах",
     "NodeVisibilityPublished": "видимость во всех пакетах и в виде веб-сервиса",
     "NodeVisibilityTitle": "Видимость узла",
-    "NotFoundDerivedVendor": "Не удалось найти производный компонент в открытых пакетах",
+    "NoteVisibilityBackupCaption": "Изменение видимости комментария",
     "PropertyInspectorLocale": "ru",
     "RecreateBaseNodeForDerivedVendor": "Пересоздать базовый узел",
     "RefreshNodeTitle": "Обновить метку",
@@ -513,7 +609,7 @@
     "SelectNode": "Сперва выделите узел на сценарии",
     "SelectOneLabel": "Выберите только одну метку узла",
     "SelectOneNode": "Выберите только один узел",
-    "SelectOneNodeOrLink": "Выберите только один узел или связь",
+    "SelectOneNodeOrLink": "Выберите только один узел, заметку или связь",
     "SelectSomething": "Сперва выделите объект на сценарии",
     "SetNodeDerivedVendor": "Задать производный компонент узла...",
     "SetupConnection": "Настроить подключение...",
@@ -525,6 +621,7 @@
     "UndoableDeleteNode": "Удаление (принудительно)...",
     "UpdateConfiguration": "Обновить конфигурацию узла",
     "VendorIsUndefined": "Компонент узла не определен",
+    "WarnUndoUnavailable": "Внимание: эту операцию нельзя будет отменить через функционал отмены и восстановления.",
     "ZoomFitTooltip": "Подобрать оптимальный масштаб",
     "ZoomInTooltip": "Увеличить масштаб",
     "ZoomOutTooltip": "Уменьшить масштаб"
@@ -553,20 +650,25 @@
     "Reopen": "Переоткрыть"
   },
   "app/PackageLinkForm": {
-    "ErrIncorrectVersionFormat": "Некорректный формат версии"
+    "ApplyHintPathTitle": "Применение нового пути к пакету",
+    "ErrIncorrectVersionFormat": "Некорректный формат версии",
+    "Later": "Позже",
+    "MsgNewHintPathAfterReopen": "Новый путь к пакету будет применён после закрытия пакета и всех зависимых от него открытых пакетов.",
+    "QuestionNewHintPathSaveAndReopenPackage": "Новый путь к пакету будет применён после закрытия пакета и всех зависимых от него открытых пакетов.\nСохранить пакет и переоткрыть сейчас?",
+    "Reopen": "Переоткрыть"
   },
   "app/PackageListForm": {
     "AddUnit": "Добавить модуль",
     "AddUnitTooltip": "Добавить модуль",
-    "Delete": "Удалить",
     "DeleteTooltip": "Удалить...",
     "DisplayName": "Метка",
-    "EditDisplayName": "Редактировать",
+    "EditDisplayName": "Переименовать",
     "EditDisplayNameTitle": "Редактирование метки модуля",
-    "EditDisplayNameTooltip": "Редактировать...",
+    "EditDisplayNameTooltip": "Переименовать...",
     "Links": "Ссылки",
     "PackageVariables": "Переменные",
     "Reports": "Отчеты",
+    "SetAsDefault": "Открывать по умолчанию",
     "Update": "Обновить",
     "Visibility": "Область видимости",
     "VisibilityHeader": "Область видимости",
@@ -622,6 +724,8 @@
     "ErrPublishPackage": "Не удалось опубликовать пакет: \"{0}\"",
     "PackageAlreadyPublished": "Пакет \"{0}\" уже опубликован",
     "PackageNameAlreadyPublished": "Пакет с именем {0} уже опубликован",
+    "SupportMcpTasksToolTip": "Рекомендуется включать поддержку MCP Tasks, если сценарий может выполняться более минуты",
+    "TimeZoneToolTip": "Значения типа дата/время, полученные в запросе к опубликованному веб-сервису, преобразуются к указанной временной зоне перед началом их обработки в опубликованном пакете. Значения, полученные на выходе пакета, интерпретируются как значения в указанной временной зоне. Поле ввода временной зоны можно оставить пустым.",
     "UpdateButtonText": "Обновить",
     "UpdateFormTitle": "Редактирование веб-сервиса"
   },
@@ -654,6 +758,8 @@
     "DeactivateTurnedOff": "Выключено",
     "DeactivateTurnedOn": "Включено",
     "DeactivateUseServerSettings": "Определяется настройками пакета",
+    "DefaultEmailMessageText": "Задача: \"%jobcaption%\".\nСтатус завершения: \"%status%\".\nСообщение об ошибке: \"%error%\".\nПакет: \"%package%\".\nНомер сессии: \"%sessionid%\".\nТриггер запуска: \"%trigger%\".\nНачало выполнения: \"%start%\".\nОкончание выполнения: \"%finish%\".\nВремя выполнения: \"%executiontime%\".\nВладелец задачи: \"%owner%\".\nПользователь, запустивший задачу: \"%startedby%\".",
+    "DefaultEmailSubject": "Задача \"%jobcaption%\" завершена со статусом: \"%status%\"",
     "DeleteAllStartAfterJobPrompt": "Вы действительно хотите удалить все?",
     "DeleteAllVariablesPrompt": "Вы действительно хотите удалить все переменные?",
     "DestVariablesSelectorApplyText": "Выбрать",
@@ -661,7 +767,19 @@
     "EditVariablesWindowTitle": "Редактирование переменных",
     "EditVariableWindowApplyText": "Изменить",
     "EditVariableWindowTitle": "Редактирование переменной",
+    "EmailErrorVarDescs": "Сообщение об ошибке",
+    "EmailExecutionTimeVarDescs": "Время выполнения",
+    "EmailFinishVarDescs": "Окончание выполнения",
+    "EmailJobCaptionVarDescs": "Метка задачи",
+    "EmailOwnerVarDescs": "Владелец задачи",
+    "EmailPackageVarDescs": "Пакет",
+    "EmailSessionIDVarDescs": "Номер сессии",
+    "EmailStartedBVarDescs": "Пользователь, запустивший задачу",
+    "EmailStartVarDescs": "Начало выполнения",
+    "EmailStatusVarDescs": "Статус завершения",
+    "EmailTriggerVarDescs": "Триггер запуска",
     "ErrInvalidNodeKey": "Введенное значение не является правильным идентификатором или GUID в формате {XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX}.",
+    "ErrSendTestEmail": "Не удалось отправить тестовое письмо электронной почты.\n{0}",
     "ErrStartAfterJobNotFound": "Задача удалена",
     "ErrStartAfterJobNotSelected": "Задача не выбрана",
     "ErrVariableNotFound": "Переменная с именем \"{0}\" не найдена",
@@ -681,6 +799,7 @@
     "PeriodTypeSecond": "секунд",
     "PeriodTypeWeek": "недель",
     "SelfStartAfterJobCaption": "Текущая задача",
+    "SendTestEmail": "Тестовое письмо отправлено, проверьте почту по адресам указанным в поле 'Кому'.\n{0}",
     "ViewTokenVariablesApplyText": "Закрыть",
     "ViewTokenVariablesWindowTitle": "Переменные из токена OpenID"
   },
@@ -740,14 +859,57 @@
   "app/scheduler/TreeNodeSelector": {
     "ErrNoRefModelNodeTreeNode": "Не задана ссылка на IBGModelNodeTreeNode"
   },
+  "app/SecretEditor": {
+    "AddBtnText": "Добавить",
+    "EditSecretTitle": "Изменение существующего секрета",
+    "ErrNameAlreadyExistsFmt": "Секрет с именем \"{0}\" уже существует.",
+    "ErrSecretNotFoundFmt": "Секрет с именем \"{0}\" был удален",
+    "NewSecretTitle": "Новый секрет",
+    "SaveBtnText": "Изменить",
+    "SecretNameIncorrect": "Имя должно начинаться с буквы или символа _. Далее допустимы латинские буквы, цифры и символы _/+=.@-",
+    "SecretVersionChangedPromptFmt": "Секрет с именем \"{0}\" изменён в другой сессии. Перезаписать изменения своими?",
+    "SecretVersionChangedPromptNo": "Закрыть без сохранения",
+    "SecretVersionChangedPromptTitle": "Конфликт изменения секрета",
+    "SecretVersionChangedPromptYes": "Перезаписать"
+  },
+  "app/SecretsFileFormat": {
+    "UnsupportedSecretsFileFmt": "Файл \"{0}\" создан в формате версии {1}, поддерживается версия {2}"
+  },
+  "app/SecretVaultForm": {
+    "BadBrowserMsg": "Данная операция не поддерживается в вашем браузере.",
+    "BadSecretsFileFmt": "Файл \"{0}\" не является списком секретов",
+    "ConfirmDeleting": "Вы действительно хотите удалить выделенные секреты?",
+    "CopyError": "Ошибка копирования в буфер обмена:",
+    "CopySuccess": "Имя скопировано",
+    "Delete": "Удалить",
+    "ExportSecretsTooltip": "Выгрузить имена секретов в файл. Значения секретов в файл не сохраняются",
+    "ImportedSecretTip": "Секрет загружен из файла, его значение необходимо заполнить вручную",
+    "ImportSecretsTooltip": "Загрузить список секретов из файла",
+    "JSONFilesDesc": "JSON-файлы",
+    "NoHTTPSMsg": "Для данной операции необходимо соединение по протоколу HTTPS.",
+    "PersonalAccess": "Личные",
+    "SecretsEmptyExport": "Нет секретов для выгрузки",
+    "SecretsExportedFmt": "Выгружено секретов: {0}",
+    "SecretsImportAddNew": "Добавить как новые",
+    "SecretsImportConflictFmt": "Файл \"{0}\" содержит {1} секретов, из них {2} с такими именами уже существуют. Что сделать?",
+    "SecretsImportedFmt": "Загружено секретов: {0}. Переименовано из-за совпадения имен: {1}. Пропущено: {2}. Значение секрета заполняется вручную",
+    "SecretsImportUpdate": "Обновить существующие",
+    "SharedAccess": "Общие",
+    "StatusActiveDesc": "Активный",
+    "StatusInactiveDesc": "Неактивный"
+  },
   "app/SelectBaseVendorForm": {
     "CantChangeVendor": "Не удалось установить компонент",
     "ThereIsNodeVendors": "Список компонентов пуст. Создайте производный компонент от совместимого узла"
+  },
+  "app/SelectVisibilityForm": {
+    "VisibilityBackupCaption": "Настройка модификатора доступа узла \"{0}\""
   },
   "app/ShareForm": {
     "CopiedHint": "Скопировано"
   },
   "app/TabForm": {
+    "DeactivateConnectionConfirmationMsg": "Запуск редактора структуры приведет к деактивации подключения.\nВы действительно хотите запустить редактор структуры?",
     "DeactivateNodeConfirmationMsg": "Настройка узла приведет к его деактивации.\nВы действительно хотите начать настраивать узел?",
     "DeactivateNodeForPortConfirmationMsg": "Настройка порта приведет к деактивации узла.\nВы действительно хотите начать настраивать порт?",
     "DraftAddSchedulerJobFailed": "Перед добавлением задачи необходимо сохранить пакет \"{0}\"",
@@ -759,6 +921,7 @@
     "MsgNodeLocked": "Узел \"{0}\" заблокирован",
     "MsgNodeNotExists": "Узел \"{0}\" не существует",
     "MsgNotFoundContainer": "Нет способа отобразить \"{0}.{1}\"",
+    "MsgNotFoundEditor": "Не существует редактора структуры для объекта \"{0}\"",
     "MsgNotFoundWizard": "Не существует мастера настройки для объекта \"{0}\"",
     "SaveAsBtnText": "Сохранить пакет как...",
     "SaveBtnText": "Сохранить пакет"
@@ -869,6 +1032,20 @@
     "DeleteAllConfirm": "Вы действительно хотите удалить все выражения?",
     "DeleteAllMsgTitle": "Удаление всех выражений",
     "ExprAlreadyExists": "Выражение с именем {0} уже существует"
+  },
+  "components/calcdata/CalcExprTemplate": {
+    "ExprTplConfirmReplace": "Существующие выражения ({0}) будут обновлены: {1}. Обновить?",
+    "ExprTplConfirmTitle": "Обновление выражений",
+    "ExprTplConfirmUpdate": "Обновить",
+    "ExprTplFieldMissing": "не задано поле {0}",
+    "ExprTplInvalidDataType": "{0} - не является допустимым типом данных. Допустимые типы: boolean, datetime, float, integer, string.",
+    "ExprTplInvalidValue": "{0} - не является допустимым значением. Допустимые значения: true, false.",
+    "ExprTplNoName": "(без имени)",
+    "ExprTplRecordSkipped": "Запись {0} блока выражений пропущена: {1}",
+    "ExprTplResultAdded": "добавлено {0}",
+    "ExprTplResultPrefix": "Выражения применены: ",
+    "ExprTplResultSkipped": "пропущено {0}",
+    "ExprTplResultUpdated": "обновлено {0}"
   },
   "components/calcdata/CalcFieldsAbstract": {
     "ErrReplacingFieldNotFound": "Не найдено входное поле для замены выражением \"{0}\"",
@@ -1037,7 +1214,8 @@
   },
   "components/datatovariables/DataToVariablesWizard": {
     "DataToVariablesTitle": "Таблица в переменные",
-    "GroupDataFactor": "Переменные"
+    "GroupDataFactor": "Переменные",
+    "UseSuffixesTooltipText": "Если включить опцию, суффиксы будут добавляться к меткам всех агрегированных полей. Если выключить - только когда для поля выбрано несколько способов агрегации."
   },
   "components/datatoxml/DataToXmlRequestWizard": {
     "DataToXmlRequestTitle": "Сопоставление полей для формирования XML"
@@ -1102,18 +1280,6 @@
   "components/filterdata/FilterViewUtils": {
     "OperatorOR": "ИЛИ"
   },
-  "components/filterdata/ValueListEditor": {
-    "BadBrowserMsg": "Данная операция не поддерживается в вашем браузере.",
-    "CopyError": "Ошибка копирования в буфер обмена",
-    "ErrNotUniqueValue": "Вводимое значение должно быть уникальным",
-    "NoHTTPSMsg": "Для данной операции необходимо соединение по протоколу HTTPS.",
-    "NoMenuCopyWarn": "Для копирования данных используйте горячие клавиши",
-    "NoMenuPasteWarn": "Для вставки данных используйте горячие клавиши",
-    "PasteError": "Ошибка вставки из буфера обмена",
-    "PasteMaxSizeError": "Превышен максимальный объём вставляемых данных. Допустимо не более {0} символов.",
-    "PermissionReq": "Предоставьте Loginom разрешение на доступ к буферу обмена",
-    "ValueListTitle": "Список значений"
-  },
   "components/groupdata/GroupDataWizard": {
     "Ascending": "По возрастанию",
     "CommaSeparator": "Запятая (,)",
@@ -1141,7 +1307,8 @@
     "SingleQuoteWrapper": "Одинарные кавычки (')",
     "SpaceSeparator": "Пробел (␣)",
     "TabSeparator": "Табуляция (⭾)",
-    "UniqueOnly": "Только уникальные"
+    "UniqueOnly": "Только уникальные",
+    "UseSuffixesTooltipText": "Если включить опцию, суффиксы будут добавляться к меткам всех агрегированных полей. Если выключить - только когда для поля выбрано несколько способов агрегации."
   },
   "components/javascript/JavaScriptCodeMirrorController": {
     "CodePlaceholder": "Введите код"
@@ -1159,7 +1326,8 @@
     "JoinedColumns": "Столбцы присоединяемого набора данных",
     "LeftJoinDataDesc": "Внешнее левое соединение включает в результат все строки из главного набора данных, дополненные значениями столбцов из присоединяемого набора данных, которые совпадают по ключевым полям.",
     "MainColumns": "Столбцы основного набора данных",
-    "RightJoinDataDesc": "Внешнее правое соединение включает в результат все строки из присоединяемого набора данных, дополненные значениями столбцов из главного набора данных, которые совпадают по ключевым полям."
+    "RightJoinDataDesc": "Внешнее правое соединение включает в результат все строки из присоединяемого набора данных, дополненные значениями столбцов из главного набора данных, которые совпадают по ключевым полям.",
+    "SymmetricDifferenceJoinDataDesc": "Симметрическая разность включает в результат все строки, которые присутствуют только в главном или только в присоединяемом наборе данных, но не в обоих одновременно."
   },
   "components/jointree/JoinTreeWizard": {
     "InsertIntoArrayListValue": "массив",
@@ -1241,10 +1409,7 @@
     "DeleteAllPromptTitle": "Удалить таблицу замен",
     "EditorDisabled": "Включите замену для редактирования",
     "EditorNotChoosed": "Выберите замену для редактирования",
-    "ErrFileFieldMiss": "Элемент не является полем для загрузки файла",
-    "ErrFileNotChoosed": "Не выбран файл",
     "ErrTypeCastError": "Невозможно привести значение {0} к типу данных {1}",
-    "FileSizeExceeds": "Размер файла превышает максимально допустимый {0}.\nФайл будет обрабатываться слишком долго.",
     "OutputDataTypeError": "Выходные значения будут переменного типа, если не заменить остальные",
     "ReplaceGroupCommon": "Точное совпадение",
     "ReplaceGroupRegex": "Регулярные выражения",
@@ -1259,6 +1424,7 @@
     "SourceFieldInput": "Значение",
     "SourceFieldOutput": "Замена",
     "SourceFieldUnused": "Не используемое",
+    "TxtFilesDesc": "Текстовые файлы",
     "UniqueValuesLimitErr": "Невозможно отобразить уникальные значения в количестве больше {0}"
   },
   "components/restclient/AdditionalParamsWizard": {
@@ -1396,7 +1562,23 @@
     "ErrGetClusterNames": "Ошибка при получении списка кластеров"
   },
   "connections/dwh/DWConnectionWizard": {
-    "ErrSchemaNameIsTooLongFmt": "Имя схемы не может содержать более {0} символов."
+    "ErrSchemaNameIsTooLongFmt": "Имя схемы не может содержать более {0} символов.",
+    "SQLFilesDesc": "SQL-скрипт"
+  },
+  "connections/dwh/DWMetaDataEditor": {
+    "Delete": "Удалить",
+    "DeleteMDItem": "Удалить объект \"{0}\" [{1}]?",
+    "Dimension": "Измерение",
+    "EmptyMDItem": "Очистить таблицу связанную с объектом \"{0}\" [{1}]?",
+    "EmptyTable": "Очистить",
+    "Exit": "Выйти",
+    "FactTable": "Таблица фактов",
+    "MetaDataEditorTitle": "Редактор структуры Хранилища данных [{0}]",
+    "MsgNoPermissions": "У Вас недостаточно прав для редактирования структуры Хранилища данных",
+    "QuestionCommit": "Вы хотите выйти из режима редактирование структуры Хранилища данных с сохранением изменений?",
+    "QuestionDropTable": "Удалить таблицу связанную с объектом \"{0}\" [{1}]?",
+    "QuestionRollback": "Вы хотите выйти из режима редактирование структуры Хранилища данных без сохранения изменений?",
+    "Save": "Сохранить"
   },
   "connections/kafka/ParametersList": {
     "DeleteAllParamsPrompt": "Вы действительно хотите удалить все параметры?",
@@ -1473,6 +1655,7 @@
   },
   "exports/excelfile/ExportExcelFilePreviewWizard": {
     "DefaultSheetName": "Лист1",
+    "ErrExcelFormatNotSupported": "Формат Excel 2003 не поддерживается на данной платформе",
     "WarnRowCountOverflowFmt": "Будет экспортировано {0} строк данных из {1}"
   },
   "exports/kafka/KafkaExportWizard": {
@@ -1501,6 +1684,25 @@
     "ExportXmlRequestTitle": "Сопоставление полей для экспорта",
     "RootCountExceededLimit": "Количество корневых элементов {0} превысило предел {1}"
   },
+  "ext/adjustablevaluegrid/AdjustableValueGrid": {
+    "AddText": "Добавить",
+    "AndMore": "\nи ещё {0} значений.",
+    "ApplyText": "Сохранить",
+    "EditText": "Редактировать",
+    "MsgClipboardMaxSizeReached": "Достигнут предельный размер буфера обмена.\nБыли скопированы не все значения.",
+    "MsgClipboardNoHTTPS": "Для данной операции необходимо соединение по протоколу HTTPS.",
+    "MsgClipboardNotSupported": "Данная операция не поддерживается в вашем браузере.",
+    "MsgClipboardReadDenied": "Предоставьте Loginom разрешение на доступ к буферу обмена.",
+    "MsgClipboardUnrecognizedValues": "Нераспознанные значения:\n",
+    "MsgClipboardUseHotkey": "\nДля вставки данных используйте горячие клавиши ({0}).",
+    "MsgConfirmCancel": "Отменить изменения?",
+    "MsgConfirmOK": "Сохранить изменения?",
+    "MsgContinueCopy": "Продолжить копирование",
+    "SearchText": "Поиск",
+    "SummaryChecked": "Выбрано: {0} из {1}",
+    "SummaryRefCount": "Строк данных в выбранных: {0} из {1}",
+    "ValueListTitle": "Список значений"
+  },
   "ext/colorfield/Field": {
     "UndefinedHexFormat": "Неверный шестнадцатеричный формат числа"
   },
@@ -1518,16 +1720,16 @@
     "TooltipTemplate": "Отображается полей {0} из {1}"
   },
   "ext/ExportUtils": {
-    "CantSaveDownLoadedFile": "Не удалось сохранить скачанный файл",
     "ExcelMenuText": "XLSX",
     "ExecutionStarted": "Экспорт уже начался",
     "ExportPrefix": "Экспорт в ",
     "HtmFileDesc": "Веб-страница",
+    "TxtFileDesc": "Текстовый файл",
     "WarnExcelMaxCol": "Документ формата XLSX не может содержать более {0} колонок. Колонки с {1} по {2} будут пропущены.",
     "WarnExcelMaxRow": "Документ формата XLSX не может содержать более {0} строк. Строки с {1} по {2} будут пропущены.",
     "WarnExport": "Обнаружены проблемы:\n\n{0}\n\nВы действительно хотите начать экспорт?",
-    "WarnExportTableSizeWarning": "Текущий размер экспортируемых данных составляет {0} ячеек.\nРазмер экспортируемого файла оценивается в не менее {1} МБ.",
-    "XlsxFileDesc": "Книги Excel 2007"
+    "WarnExportTableSizeWarning": "Текущий размер экспортируемых данных составляет {0} ячеек.\nРазмер экспортируемого файла превысит {1} МБ.",
+    "XlsxFileDesc": "Книга Excel 2007"
   },
   "ext/ExtJS": {
     "ErrEnumMenuItemNotFound": "Элемент меню не найден",
@@ -1560,8 +1762,10 @@
     "LoadingSplash": "Копируются данные...",
     "MsgBoxFinishCopy": "Завершить копирование?",
     "NoHTTPSMsg": "Скопировать выделенные ячейки в буфер обмена не удалось. Необходимо соединение по протоколу HTTPS.",
-    "ToastCopyLimit": " (первые {0} строк)",
     "ToastName": "Копирование"
+  },
+  "ext/GridColumnUtils": {
+    "ErrColumnNotRenderedFmt": "Не удалось добавить HTML элемент, в заголовок колонки \"{0}\"|\"{1}\". Колонка ещё не отрисована"
   },
   "ext/GridMenu": {
     "AllColumns": "Везде",
@@ -1630,7 +1834,8 @@
     "SortClearText": "Сбросить сортировку"
   },
   "ext/TypedTag": {
-    "EmptyStringDesc": "Пустая строка"
+    "EmptyStringDesc": "Пустая строка",
+    "InvalidEmailAddr": "'{0}' не является адресом электронной почты"
   },
   "ext/UniversalColumn": {
     "ColumnUndefined": "Не определена колонка"
@@ -1797,6 +2002,16 @@
   "filedialog/FileStorageUtils": {
     "Folder": "Папка"
   },
+  "filedialog/FileStoreProxy": {
+    "SearchString": " (Поиск в {0} по {1})"
+  },
+  "filedialog/FolderDialogForm": {
+    "BtnSelectFolder": "Выбрать",
+    "DirsOnly": "Только папки",
+    "EdtFolderName": "Имя папки",
+    "ShowFileTypes": "Отображать",
+    "TitleSelectFolder": "Выбор папки"
+  },
   "filedialog/OpenDialogForm": {
     "AbsolutePathCaption": "Абсолютный",
     "BtnOpen": "Открыть",
@@ -1848,7 +2063,6 @@
     "ZipFileDesc": "ZIP-архив"
   },
   "filestorage/FileDownloader": {
-    "CantSaveDownLoadedFile": "Не удалось сохранить скачанный файл",
     "ContinueAllBtn": "Продолжить для всех",
     "ContinueBtn": "Продолжить",
     "ErrContinueMsg": "Не удалось сохранить файл {0}\nХотите продолжить скачивание остальных файлов?",
@@ -1858,6 +2072,22 @@
     "QuestionContinueTitle": "Продолжение скачивания",
     "StopBtn": "Остановить",
     "UserActionRequired": "Для продолжения скачивания требуется действие пользователя"
+  },
+  "filestorage/FileSearchForm": {
+    "CaseSensitiveBadge": "С учетом регистра",
+    "ECTAny": "Любая",
+    "ECTLastDay": "Последние 24 часа",
+    "ECTLastMonth": "Последние 30 дней",
+    "ECTLastWeek": "Последние 7 дней",
+    "ECTSet": "Настроить диапазон",
+    "PeriodTimeFromBadge": "От ",
+    "PeriodTimeFromToBadge": " до ",
+    "PeriodTimeToBadge": "До ",
+    "RecursionBadge": "Только в текущем каталоге",
+    "TypeFiles": "Только файлы",
+    "TypeFilesAndFolders": "Файлы и каталоги",
+    "TypeFolders": "Только каталоги",
+    "WholeWordsBadge": "Имена целиком"
   },
   "filestorage/FileSenderManager": {
     "FileAlreadyDownloading": "Файл \"{0}\" скачивается. Дождитесь окончания или отмените процесс скачивания.",
@@ -1870,6 +2100,7 @@
     "NotSupportedDescriptor": "Переданный объект \"{0}\" не является ни файлом, ни директорией."
   },
   "filestorage/FileStorageForm": {
+    "AdvancedSearch": "Расширенный поиск",
     "BadBrowserMsg": "Данная операция не поддерживается в вашем браузере.",
     "CantCreateFolder": "Не удалось создать каталог",
     "CantDeleteFileFmt": "Не удалось удалить файл {0}",
@@ -1898,11 +2129,13 @@
     "MaxFavoritesAddingError": "В избранное можно добавить не более {0} элементов одновременно. Вы выбрали {1}.",
     "NeedNotEmptyFolderName": "Необходимо задать непустое имя каталога",
     "NoHTTPSMsg": "Для данной операции необходимо соединение по протоколу HTTPS.",
+    "NothingFound": "Ничего не найдено",
     "Open": "Открыть",
     "RenamingStorageItem": "Переименование",
     "SetNewDirectoryName": "Имя нового каталога:",
     "SetNewName": "Новое имя:",
-    "SetNewPackageName": "Имя нового пакета:"
+    "SetNewPackageName": "Имя нового пакета:",
+    "ShowLocation": "Перейти к файлу"
   },
   "filestorage/FileUploader": {
     "ErrFileMayBeDeleted": "Ошибка загрузки файла. Возможно, файл был удален с диска",
@@ -1945,6 +2178,8 @@
     "Substitution": "Подстановка"
   },
   "imports/dbimport/BasicSQLWizard": {
+    "MaxTablesFieldLabel": "Таблиц в контексте",
+    "MaxTablesTooltip": "Максимальное число таблиц, чья структура попадает в контекст чата.\nЕсли нужная таблица не попала в контекст, увеличьте лимит.\nПри значении 0 описание таблиц в контекст не включается.",
     "NoConnection": "Нет подключения"
   },
   "imports/dbimport/DBImportFilterWizard": {
@@ -1957,6 +2192,7 @@
     "ObjectDoesNotExist": "Таблица (представление) \"{0}\" не обнаружена"
   },
   "imports/dbimport/DBImportWizard": {
+    "ChatSampleDataTooltip": "Вместе с сообщением будут передаваться значения входных переменных, которые могут содержать персональную или коммерчески чувствительную информацией.",
     "FieldsDoesNotExist": "Обнаружены несуществующие поля",
     "FieldsNotSelected": "Выберите поля для предпросмотра",
     "ImportFieldsNotSelected": "Необходимо выбрать поля для импорта",
@@ -1976,12 +2212,12 @@
   },
   "imports/dwh/DWConst": {
     "MetaDataNodeTypeAttr": "Атрибут",
-    "MetaDataNodeTypeCube": "Куб",
+    "MetaDataNodeTypeCube": "Представление",
     "MetaDataNodeTypeDim": "Измерение",
     "MetaDataNodeTypeFact": "Факт",
     "MetaDataNodeTypeItem": "Элемент",
     "MetaDataNodeTypeLevel": "Уровень",
-    "MetaDataNodeTypeProc": "Процесс"
+    "MetaDataNodeTypeProc": "Таблица фактов"
   },
   "imports/dwh/DWImportWizard": {
     "ConfirmDeleteAllFields": "Вы действительно хотите удалить все выбранные столбцы?",
@@ -2082,8 +2318,11 @@
     "ErrNoFile": "Задано имя несуществующего XML-файла"
   },
   "lib/BrowserUtils": {
+    "ErrFileFieldMiss": "Элемент не является полем для загрузки файла",
+    "ErrFileNotChoosed": "Не выбран файл",
     "ErrSaveFile": "Ошибка при сохранении файла",
-    "ErrSaveFileName": "Ошибка при сохранении файла \"{0}\""
+    "ErrSaveFileName": "Ошибка при сохранении файла \"{0}\"",
+    "FileSizeExceeds": "Размер файла превышает максимально допустимый {0}.\nФайл будет обрабатываться слишком долго."
   },
   "lib/Classes": {
     "ErrInvalidIndex": "Значение индекса {0} параметра \"{1}\" вне диапазона [{2}; {3}]"
@@ -2315,6 +2554,25 @@
     "Group": "Группа",
     "Title": "Метка"
   },
+  "llmchat/LLMChatForm": {
+    "AddExpressionText": "Добавить выражения",
+    "ClearChatBtnCancel": "Отмена",
+    "ClearChatBtnClear": "Очистить",
+    "ClearChatConfirm": "Вы действительно хотите очистить историю чата?",
+    "ClearFromConfirm": "Будут удалены выбранное сообщение и все сообщения после него. Они больше не будут использоваться в контексте ИИ-чата. ",
+    "ClearFromText": "Очистить диалог с этого сообщения",
+    "ConfigInfo": "Для использования чата с ИИ настройте подключение к LLM в панели Администрирования (раздел «Параметры LLM»).",
+    "CopyMessageText": "Копировать сообщение",
+    "CopyResponseText": "Копировать ответ",
+    "CopyText": "Копировать код",
+    "ErrorDetailsBtn": "Технические подробности",
+    "InsertCodeText": "Вставить в редактор",
+    "RetryText": "Повторить запрос",
+    "SampleDataTooltip": "Вместе c сообщением будет передаваться небольшой фрагмент реальных данных входных таблиц и переменных, который может содержать персональную или коммерчески чувствительную информацию.",
+    "StartDialog": "Начните диалог - отправьте сообщение",
+    "Thinking": "Думаю...",
+    "TruncatedNote": "Ответ обрезан из-за лимита токенов"
+  },
   "login/ChangePasswordForm": {
     "ErrLeadingOrTrailingWhitespaceInPassword": "Пароль не должен начинаться или заканчиваться пробелом",
     "NewPassAsPrevious": "Новый пароль не должен совпадать со старым",
@@ -2339,8 +2597,7 @@
     "ErrStyleNum": "Номер стиля выходит за границы диапазона"
   },
   "mxgraph/graph/Graph": {
-    "ImplementThisInModelForm": "У этой функции должна быть реализация в ModelForm",
-    "LeaveSubmodel": "Выйти из подмодели"
+    "ImplementThisInModelForm": "У этой функции должна быть реализация в ModelForm"
   },
   "mxgraph/handler/PortConnectionAbstract": {
     "CycleLinksForbiden": "Невозможно создать циклическую связь"
@@ -2382,10 +2639,10 @@
   },
   "mxgraph/node/label/Label": {
     "NodeIsLocked": "Узел заблокирован, изменить метку нельзя",
-    "NodeLabel": "Метка узла",
     "WrongLabelValue": "Неверное значение метки"
   },
   "mxgraph/node/NodeAbstract": {
+    "NodeLabel": "Метка узла",
     "StatusError": "Ошибка компонента узла",
     "StatusNotInitialized": "Узел не проинициализирован",
     "StatusPristine": "Узел неактивен",
@@ -2430,8 +2687,10 @@
     "TextGoBack": "Назад",
     "TextGoForward": "Вперед",
     "TextGoUp": "Вверх",
+    "TextRedo": "Восстановить",
     "TextRefresh": "Обновить",
-    "TextShare": "Поделиться..."
+    "TextShare": "Поделиться...",
+    "TextUndo": "Отменить"
   },
   "openid/OpenIDAdapter": {
     "WrongResponseMode": "Формат ответа аутентификации не соответствует запрашиваемому формату"
@@ -2488,8 +2747,7 @@
   "rpc/EnumTypeInfoService": {
     "ErrEnumTypeInfoServiceManagerNotInstalled": "Менеджер сервиса метаданных перечислений не проинициализирован",
     "ErrEnumTypeInfoServiceNotInit": "Сервис метаданных перечислений не проинициализирован",
-    "ErrEnumTypeNotFound": "На клиенте не зарегистрировано перечисление: \"{0}\"",
-    "ErrQualifiedNameNotFound": "Не удалось получить идентификатор перечисления"
+    "ErrEnumTypeNotFound": "На клиенте не зарегистрировано перечисление: \"{0}\""
   },
   "rpc/Exceptions": {
     "ErrAbstractFunction": "Вызван абстрактный метод \"{0}\"",
@@ -2553,9 +2811,6 @@
     "ByRowsDesc": "по строкам",
     "SingleColDesc": "в столбце"
   },
-  "viewers/browse/BrowseUtils": {
-    "ErrColumnNotRenderedFmt": "Не удалось добавить HTML элемент, в заголовок колонки \"{0}\"|\"{1}\". Колонка ещё не отрисована"
-  },
   "viewers/browse/BrowseView": {
     "ErrExportFailed": "Не удалось экспортировать Таблицу",
     "ErrExportFormFailed": "Не удалось экспортировать Форму",
@@ -2591,6 +2846,8 @@
     "RunSortButtonText": "Сортировать",
     "SearchInfoTitle": "Поиск",
     "SearchNoFound": "Совпадений не найдено",
+    "SelectSingleCell": "Выделите только одну ячейку",
+    "SelectValueCell": "Выделите ячейку данных",
     "SetSelectedPage": "Выбранная страница",
     "SortingButtonText": "Сортировка",
     "SortingTitle": "Сортировка",
@@ -2651,6 +2908,7 @@
     "AddVisualizer": "Добавить визуализатор"
   },
   "viewers/common/ViewsForm": {
+    "AddViewBackupCaption": "Добавлен визуализатор \"{0}\" для узла \"{1}\"",
     "CantAddGenericInputViewToReport": "Добавление визуализаторов входного узла подмодели в Отчеты не поддерживается",
     "ClearViewsErrors": "Не все визуализаторы удалены.",
     "CreateGroup": "Создать группу...",
@@ -2663,6 +2921,7 @@
     "ErrAddingViewToReports": "Ошибка добавления визуализатора в отчеты",
     "GroupAlreadyExists": "Группа с таким именем уже существует",
     "NeedNotEmptyGroupName": "Необходимо задать непустое имя группы",
+    "NoPortsAvailable": "У этого узла нет доступных визуализаторов",
     "SetNewGroupName": "Имя новой группы:",
     "ShowInReports": "Показать в Отчетах",
     "SkippedInvalidVendors": "Визуализаторы, которые не совместимы с портом, не были добавлены",
@@ -2715,7 +2974,8 @@
     "ChartCaseEmptyText": "Нет фактов",
     "ChartCaseManyText": "Факты ({0})",
     "ChartYAxisTitle": "Факты",
-    "DotsOutOfBoundsMsg": "Превышение ограничений диаграммы.\nТекущее кол-во точек: {0}.\nМаксимальное кол-во точек: {1}.",
+    "Decimation": "Децимация",
+    "DecimationActive": "Децимация {0} → {1}",
     "EditColor": "Изменить цвет...",
     "EditTitleWindow": "Редактирование заголовка диаграммы",
     "EmptyChart": "Нет фактов для отображения",
@@ -2728,7 +2988,9 @@
     "Title": "Заголовок:",
     "TooltipLoading": "Загрузка...",
     "TooltipOverflowMsg": "\n...и ещё {0}",
-    "TracesOutOfBoundsMsg": "Превышение ограничений диаграммы.\nТекущее кол-во серий: {0}.\nМаксимальное кол-во серий: {1}."
+    "TooManyPointsUndecimatedMsg": "Превышено ограничение.\nКоличество точек данных: {0}.\nМаксимальное количество точек данных, отображаемое без децимации: {1}.\nВключите децимацию в контекстном меню диаграммы",
+    "TooManyPositionsMsg": "Превышено ограничение.\nКоличество позиций для точек данных: {0}.\nМаксимальное количество позиций: {1}.",
+    "TooManyTracesMsg": "Превышено ограничение.\nКоличество серий: {0}.\nМаксимальное количество серий: {1}."
   },
   "viewers/cube/CubeDragDropController": {
     "Ascending": "По возрастанию",
@@ -2751,7 +3013,9 @@
   "viewers/cube/CubeView": {
     "ErrExportFailed": "Не удалось экспортировать кросс-таблицу Куба",
     "ExportToastTitle": "Экспорт из Куба",
+    "HideCaseIcons": "Скрыть иконки фактов",
     "HideSingleCase": "Скрыть единственный факт",
+    "NoHTTPSMsg": "Скопировать выделенные ячейки в буфер обмена не удалось. Необходимо соединение по протоколу HTTPS.",
     "RepeatHeader": "Повторять заголовки"
   },
   "viewers/cube/DimensionFilterSelectionPanel": {
@@ -2827,6 +3091,12 @@
     "WhiteSpacesValueMark": "Пробелы",
     "WhiteSpaceValueMark": "Пробел"
   },
+  "viewers/detailedvalue/DetailedValueView": {
+    "CopyError": "Ошибка копирования в буфер обмена",
+    "DisplayedLength": "Показано символов: <span>{0}</span>",
+    "DisplayedLengthLimitExceeded": "Показано символов: <span>{0}</span> из <span>{1}</span>",
+    "NoHTTPSMsg": "Скопировать выделенный текст в буфер обмена не удалось. Необходимо соединение по протоколу HTTPS."
+  },
   "viewers/detailing/Detailing": {
     "ErrNullEngine": "Ошибка инициализации визуализатора",
     "Loading": "Загрузка"
@@ -2849,6 +3119,8 @@
     "LoadedNodesLimitNote": "Показываются только первые {0} из загруженных узлов"
   },
   "viewers/fastpreview/FastPreviewForm": {
+    "Close": "Закрыть",
+    "DetailedValueViewCaption": "Полное значение",
     "NodeIsNotActive": "Узел не активирован"
   },
   "viewers/format/CustomFormatPanel": {
@@ -2976,6 +3248,21 @@
     "UniqueValuesCount": "Число значений - ",
     "UpperQuartile": "Верхний квартиль: "
   },
+  "viewers/variables/VariableComboBoxController": {
+    "InvalidSelectedVariableFmt": "Переменная \"{0}\" не найдена",
+    "VariableListIsEmpty": "Нет переменных"
+  },
+  "viewers/variables/VariablesFormat": {
+    "ActHideAll": "Скрыть все поля",
+    "ActShowAll": "Отобразить все поля",
+    "ActVarIsInvisibleTip": "Скрыто",
+    "ActVarIsVisibleTip": "Отображается"
+  },
+  "viewers/variables/VariablesView": {
+    "FormatTitle": "Формат",
+    "NoSelectedVariable": "Переменная не выбрана",
+    "PageInfoNotActive": "Не активирован"
+  },
   "wizards/BaseWizard": {
     "ErrAbortCaption": "Настройка прервана",
     "ErrExitExcepitonsCaption": "Ошибки"
@@ -3065,6 +3352,7 @@
     "BtnTooltipClone": "Клонировать подключение",
     "BtnTooltipConnect": "Активировать подключение",
     "BtnTooltipDelete": "Удалить подключение...",
+    "BtnTooltipDWMetaDataEditor": "Структура Хранилища данных...",
     "BtnTooltipEdit": "Настроить подключение...",
     "BtnTooltipFilter": "Фильтровать список",
     "BtnTooltipFind": "Искать",
@@ -3079,6 +3367,7 @@
     "Delete": "Удалить",
     "DeleteConnectionPrompt": "Действительно удалить подключение {0}?",
     "DeleteConnectionPromptTitle": "Удаление подключения",
+    "ErrCannotDeleteConnection": "Невозможно удалить заблокированное подключение \"{0}\".",
     "GenerateNodeTitle": "Автоматическая метка",
     "InsertConnection": "Добавить подключение",
     "LabelConnectionPath": "Адрес",
@@ -3092,6 +3381,8 @@
     "VendorTreeConnections": "Источники данных"
   },
   "wizards/connection/DBConnectionWizard": {
+    "AuthLoginPassword": "Логин/Пароль",
+    "AuthSecrets": "Секрет из хранилища",
     "CertCheckModeCA": "проверяется подпись",
     "CertCheckModeFull": "проверяется подпись и хост",
     "ErrGetServerNames": "Ошибка при получении списка серверов",

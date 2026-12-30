@@ -1,4 +1,14 @@
 {
+  "Integrator/AuthorizationManager": {
+    "ErrAllAuthSchemesIsDisabled": "Выключены все способы аутентификации, а также запрещен анонимный доступ",
+    "JwtAuthorityRequired": "Включенная jwt авторизация должна содержать атрибут authority",
+    "JwtClientIdAndSecretRequired": "Атрибуты clientId и clientSecret в элементе jwt должны указываться вместе",
+    "RestHelpSignInButton": "Войти",
+    "RestHelpSignInOpenIdButton": "Войти с OpenID",
+    "RestHelpSignOutButton": "Выйти",
+    "SwaggerUiInvalidAuthData": "Неверные данные авторизации.",
+    "SwaggerUiOnlyOneAuthScheme": "Одновременно можно использовать только один способ авторизации."
+  },
   "Integrator/McpServerGenerator": {
     "ErrDuplicateToolNames": "MCP tool с именем {0} уже существует"
   },
@@ -7,6 +17,20 @@
     "StartingService": "Запуск сервиса, версия: {0}",
     "StoppedService": "Сервис остановлен",
     "StoppingService": "Остановка сервиса"
+  },
+  "IntegratorCore/AsyncTaskManager": {
+    "ErrAsyncDefaultTimeoutGreaterThenMaxTimeout": "Таймаут по умолчанию ({0}) для асинхронных задач больше максимального таймаута ({1})",
+    "ErrAsyncTaskNotFound": "Задача с идентификатором {{{0}}} не найдена",
+    "ErrAsyncTaskNotStartedYet": "Задача с идентификатором {{{0}}} ещё не запущена",
+    "ErrAsyncTaskProbablyExpired": "Задача с идентификатором {{{0}}} не найдена. Предположительно, срок хранения задачи истек",
+    "ErrAsyncTaskProbablyExpiredMaxTimeoutExceeded": "Задача с идентификатором {{{0}}} не найдена. Предположительно, срок хранения задачи истек - превышен максимально возможный срок хранения",
+    "ErrCallbackDeliveryFailed": "Не удалось доставить результат задачи {{{0}}}",
+    "ErrCallbackDeliveryToAddressFailed": "Не удалось доставить результат задачи {{{0}}} по адресу {1}",
+    "ErrDeleteTaskResult": "Не удалось удалить файл с результатом задачи {{{0}}}",
+    "ErrLoadTaskDuplicateTaskIdResult": "Не удалось загрузить результат задачи из файла \"{0}\" - дубликат задачи",
+    "ErrLoadTaskInvalidFileNameResult": "Не удалось загрузить результат задачи из файла \"{0}\" - некорректное имя файла",
+    "ErrLoadTaskResult": "Не удалось загрузить результат задачи из файла \"{0}\"",
+    "ErrSaveTaskResult": "Не удалось сохранить результат задачи {{{0}}} на диск"
   },
   "IntegratorCore/ConfigurationSections": {
     "ErrNoColumnsSpecified": "Не задано ни одного столбца для логирования",
@@ -57,7 +81,7 @@
     "ConnectedToServer": "Выполнено подключение к серверу {0}",
     "DeletedPublishedPackage": "На сервере {0} удален опубликованный пакет \"{1}\" версии \"{2}\"",
     "ErrAddressOrUnixSocketIsRequired": "Атрибут address или unixsocket должен быть определен",
-    "ErrCancelExecuteNodeFailure": "Не удалось отменить обработку пакета \"{0}\", выполнение узла с идентификатором {1}",
+    "ErrCancelExecuteNodeFailure": "Не удалось отменить обработку пакета \"{0}\"",
     "ErrCannotAddPublishedPackage": "Пакет \"{1}\" версии \"{2}\", принадлежащий серверу {0}, не может быть опубликован: {3}",
     "ErrCannotConnectToServer": "Не удалось подключиться к серверу {0}",
     "ErrConnectionFailure": "Потеряно соединение с сервером {0}",
@@ -77,6 +101,7 @@
     "ErrServerDisconnectError": "Ошибка отключения от сервера {0}",
     "ErrUnixSocketIsRequired": "Атрибут unixsocket должен быть определен",
     "ErrUpdatePackageDefsError": "Ошибка обновления пакетов для сервера {0}",
+    "ExecuteNodeCancelled": "Отмена обработки пакета \"{0}\"",
     "ExecutingOnServer": "Обработка запроса на сервере {0}",
     "PackageIsNoLongerConflicting": "На сервере {0} восстановлена публикация пакета \"{1}\" версии \"{2}\", который больше не конфликтует с другими пакетами",
     "UnixSocketFileName": "loginomd"
@@ -101,11 +126,15 @@
     "SendingResponse": "Отправка ответа"
   },
   "IntegratorCore/ServiceTypeBuilder": {
+    "CancelAsyncTaskMethodHelpDescription": "Отменить выполнение асинхронной задачи: {0}",
     "ErrRootNodeNotFound": "Не найден корневой узел дерева",
     "ErrTreeMustHaveSingleRootNode": "Дерево не может содержать более одного корневого узла",
+    "GetTaskResultMethodHelpDescription": "Получить результат асинхронной задачи: {0}",
+    "GetTaskStateMethodHelpDescription": "Получить состояние асинхронной задачи: {0}",
     "Namespace": "http://schemas.loginom.ru/integration",
     "NoPublishedPackages": "Не опубликовано ни одного пакета",
-    "NoPublishedPackagesServiceDocumentation": "В настоящий момент не опубликовано ни одного пакета. Для использования пакетов в качестве веб-сервиса необходимо предварительно опубликовать их в Loginom Server."
+    "NoPublishedPackagesServiceDocumentation": "В настоящий момент не опубликовано ни одного пакета. Для использования пакетов в качестве веб-сервиса необходимо предварительно опубликовать их в Loginom Server.",
+    "StartAsyncTaskMethodHelpDescription": "Запустить асинхронную задачу: {0}"
   },
   "IntegratorCore/UriQueryParamsModelBinder": {
     "WarnDuplicateRequestParameter": "Запрос содержит более одного параметра с именем {0}",

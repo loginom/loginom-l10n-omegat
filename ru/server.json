@@ -51,6 +51,7 @@
     "DataSource": "Источник данных",
     "DataType": "Тип данных",
     "DefaultUsageType": "Назначение по умолчанию",
+    "Description": "Описание",
     "DisplayName": "Метка",
     "DocDataModule": "Модуль доступа к данным",
     "Index": "Индекс",
@@ -183,8 +184,8 @@
   },
   "Common/WSDL/Processor/MIMEImportImpl": {
     "ErrCodePageNotSupported": "Кодовая страница \"%s\" не поддерживается",
-    "ErrInvalidUTF16Sequence": "Невалидная UTF16 последовательность: %s",
-    "ErrInvalidUTF8Sequence": "Невалидная UTF8 последовательность: %s",
+    "ErrInvalidUTF16Sequence": "Невалидная UTF-16 последовательность: %s",
+    "ErrInvalidUTF8Sequence": "Невалидная UTF-8 последовательность: %s",
     "ErrUnbalancedPop": "Несбалансированная операция Pop"
   },
   "Common/WSDL/Processor/WSDLHttpMessageEncoder": {
@@ -618,15 +619,9 @@
     "ExprCalculateError": "Ошибка вычисления выражения \"%s\", строка %d входного набора",
     "ExprCalculateErrorTrace": ", Трасса вызовов: \"%s\""
   },
-  "components/calcdata/CalcItemChakra": {
-    "ErrExprParse": "Ошибка разбора выражения \"%s\"",
-    "ErrExprUsesUndefinedVariable": "В выражении \"%s\" используется неопределенная переменная %s",
-    "ExprCalculateError": "Ошибка вычисления выражения \"%s\", строка %d входного набора"
-  },
   "components/calcdata/ExprColumns": {
     "ColumnMetaDesc": "Столбец",
-    "DefaultExprDisplayName": "Выражение",
-    "ItemDisplayNamePrefix": "Выражение"
+    "DefaultExprDisplayName": "Выражение"
   },
   "components/calcdata/LineParser": {
     "ErrBracket": "Неправильно расставлены скобки",
@@ -1288,7 +1283,8 @@
     "JoinPrefix": "Внутреннее",
     "LeftJoinPrefix": "Левое",
     "MainTableIndexProcess": "Индексирование главной таблицы",
-    "RightJoinPrefix": "Правое"
+    "RightJoinPrefix": "Правое",
+    "XorJoinPrefix": "Симметрическая разность"
   },
   "components/joindata/JoinDataVendor": {
     "VendorCaption": "Слияние",
@@ -1671,6 +1667,7 @@
   },
   "components/python/PythonComponentSettings": {
     "AutoDetect": "Определять автоматически",
+    "PythonAllowInProcess": "Разрешить запуск внутри процесса",
     "PythonAllowUnknownEnvs": "Разрешить неизвестные окружения",
     "PythonContainerCLI": "Контейнерный CLI",
     "PythonEnvironment": "Окружение",
@@ -1692,7 +1689,9 @@
     "CreateDateFrameFromInputTable": "Создать pd.DataFrame по входному набору №1",
     "ErrCurrentDirectory": "Не удалось определить текущую директорию",
     "ErrDisallowedExecution": "Выполнение Python запрещено параметрами безопасности",
+    "ErrDisallowedInProcessExecution": "Выполнение Python внутри процесса запрещено параметрами безопасности",
     "ErrGetNativePath": "Не удалось получить путь в файловой системе по пути файлового хранилища \"%s\"",
+    "ErrGetSecret": "Не удалось получить секрет по указанному имени",
     "ErrPythonInProcessNotSupported": "Выполнение Python внутри процесса не поддерживается, Python запущен в отдельном процессе.",
     "InputPortOptional": "Входной порт необязательный",
     "OutputDataFrameExample": "Полученный выходной pd.DataFrame",
@@ -1707,6 +1706,7 @@
   "components/python/PythonExecutor": {
     "DocFileStoragePathFunc": "filestoragepath(path)\n--\n\nПолучить путь в файловой системе по пути файлового хранилища\nАргументы:\n  path: str\n    Путь в файловом хранилище.\nРезультат:\n  Путь в файловой системе.",
     "DocGetLocaleFunc": "getLocale()\n--\n\nПолучить имя локали текущего узла\nРезультат:\n  Имя локали текущего узла в соответствии с RFC 4646.",
+    "DocGetSecretFunc": "getSecret(secretName)\n--\n\nПолучает секрет по его уникальному имени из хранилища.\nВызывает исключение, если секрет не найден или запрещён к использованию в скриптах.\n\nАргументы:\n  secretName: str\n    Уникальное имя секрета.\nРезультат:\n  Объект с полями \"username\" и \"password\".",
     "ErrNumExprFinalize": "Не удалось финализировать модуль numexpr",
     "ErrResNotFound": "Ресурс %s не найден",
     "ErrTCLFinalize": "Ошибка при финализации TCL",
@@ -1819,6 +1819,8 @@
     "ErrDataType": "Тип данных входной таблицы замен не соответствует типу данных заменяемого поля",
     "ErrDuplicateValue": "Значение дублируется в таблице замен",
     "ErrInputDataType": "Ошибка получения входного типа данных для \"%s\"",
+    "ErrRegExChangedDataType": "Не поддерживается использование регулярных выражений, если изменён тип данных заменяемого поля",
+    "ErrRegExInvalidDataType": "Не поддерживается использование регулярных выражений для типа данных \"%s\"",
     "ErrRegExValue": "Задано неверное регулярное выражение",
     "ErrTypeCast": "Ошибка преобразования типа значения в таблице замен для \"%s\"",
     "ErrUsageType": "Не назначены поля входной таблицы замен"
@@ -2112,6 +2114,14 @@
     "VendorCaption": "SOAP-запрос",
     "VendorDesc": "Выполняет запрос через подключение к веб-сервису, описанному WSDL, и преобразует полученный ответ в набор данных"
   },
+  "Crypt/CryptSecrets": {
+    "ErrCryptoOperationFailed": "Ошибка криптографической операции. Проверьте корректность входных данных.",
+    "ErrDecryptionFailed": "Ошибка дешифрования: данные повреждены, ключ/доп. данные неверны.",
+    "ErrInvalidMasterKey": "Предоставлен некорректный мастер-ключ (неверный формат или размер).",
+    "ErrLegacySecretNotUnwrapped": "Значение помечено префиксом старого формата. Для чтения используется FromConfigValue.",
+    "ErrMasterKeyNotSet": "Мастер-ключ не установлен. Вызовите SetMasterKey или GenerateAndSetMasterKey.",
+    "ErrUnsupportedSEKVersion": "Неподдерживаемая версия SEK: %d"
+  },
   "Embedded/EmbeddedMain": {
     "ErrOpenURL": "Невозможно перейти по адресу: %s",
     "LocalStorageLoadFailed": "Local Storage не прочитано",
@@ -2137,7 +2147,7 @@
     "ErrExecQuery": "Ошибка при выполнении запроса к базе данных.",
     "ErrFieldForDeleteNotSelected": "Не указано ни одного поля, по которому необходимо удалить данные",
     "ErrFieldForUpdateNotSelected": "Не указано ни одного поля, которое необходимо обновить",
-    "ErrFillTable": "Не удалось заполнить таблицу %s",
+    "ErrFillTable": "Не удалось заполнить таблицу: %s",
     "ErrKeyFieldForUpdateNotSelected": "Не указано ни одного ключевого поля, по которому необходимо обновить данные",
     "ErrMsgDisplayName": "Сообщение об ошибке",
     "ErrNotConnectedToDatabase": "Не установлено соединение с базой данных",
@@ -2152,6 +2162,7 @@
     "GetTablesProcess": "Получение списка таблиц",
     "GetTypeInfoProcess": "Получение информации о типах данных",
     "GroupDataNotify": "Группировка данных",
+    "InfoHelperPrepareFailed": "неподдерживаемые типы полей таблицы",
     "InfoParamSetsLowerBound": "число строк в пачке меньше %d",
     "InfoSwitchToInsert": "Переключение на добавление записей через INSERT. Причина: ",
     "OverloadPostfix": "очистить и заполнить",
@@ -2170,6 +2181,7 @@
     "VendorDesc": "Экспорт в базу данных через настроенное подключение"
   },
   "exports/excelfile/ExportExcelFile": {
+    "ErrExcelFormatNotSupported": "Формат Excel 2003 не поддерживается на данной платформе",
     "PropErrErrSheetName": "Имя листа excel не может содержать символы: ? * / [ ]",
     "PropErrLongSheetName": "Имя листа excel не может быть длиннее 31 символа",
     "PropErrNoSheetName": "Не задано имя листа",
@@ -2224,7 +2236,7 @@
     "ErrExtensionNotSupported": "Расширение \"%s\" не является правильным расширением файла Tableau Extract",
     "ErrExtractSDKNotFound": "Tableau Extract SDK не установлено",
     "ErrFilePath": "Не удалось получить путь к файлу",
-    "ErrFillTable": "Не удалось заполнить таблицу %s",
+    "ErrFillTable": "Не удалось заполнить таблицу: %s",
     "ErrHyperExtractSDKNotFound": "Tableau Extract API 2.0 SDK не установлено",
     "ErrHyperNotSupportedInWin32": "Формат данных \"*.hyper\" поддерживается только в 64-битной версии программы",
     "ErrMissingServerConnection": "Отсутствует подключение к серверу Tableau",
@@ -2455,6 +2467,7 @@
     "ErrWindowsTimeZoneNotSupported": "Временная зона \"%s\" не поддерживается",
     "ErrXMLImport": "Ошибка при выполнении импорта XML. Код ошибки: %d. Сообщение: %s",
     "FileConnection": "Подключение к файловому хранилищу",
+    "LogSchematronNotImplemented": "Версия libxml2 не поддерживает schematron. Правила проверяться не будут",
     "SchematronRuleErr": "Валидация по Schematron правилам не пройдена",
     "SchematronValidateErr": "Не пройдена проверка \"%s\" для узла %s в строке %d",
     "XSDConnection": "Подключение к источнику XSD-схемы"
@@ -2536,7 +2549,9 @@
     "ErrParameterTypesDoNotMatch": "Типы параметров не совпадают",
     "ErrPrepareProcedure": "Ошибка подготовки хранимой процедуры \"%s\"",
     "ErrPrepareQuery": "Ошибка подготовки SQL:\n%s",
+    "ErrReadOnlyForbidden": "Драйвер не поддерживает режим \"Только чтение\". Доступ к базе в папке, доступной только для чтения, запрещён.",
     "ErrSchemaNotSpecified": "Не указано имя схемы",
+    "ErrSecretName": "Секрет с именем %s не найден",
     "ErrSetSequence": "Ошибка установки Sequence для DB. Старый Sequence = %d",
     "ErrTableNameNotSelect": "Не указано имя таблицы",
     "ErrTableNotExists": "Таблица не существует",
@@ -2619,6 +2634,10 @@
     "InfoViewNotTable": "%s не является таблицей",
     "WarnTableRulesWillbeIgnored": "Установленные на таблицу %s правила (RULE) будут проигнорированы"
   },
+  "Libraries/bgdbrtl/UniDAC/RedDBUniDACDB": {
+    "DatabaseTypeName": "РЕД База Данных",
+    "ENVVAR_PREFIX": "LOGINOM_"
+  },
   "Libraries/bgdbrtl/UniDAC/SQLiteUniDACDB": {
     "DatabaseTypeName": "SQLite",
     "ErrBlankConnectionString": "Не указано имя файла",
@@ -2633,11 +2652,16 @@
     "Direct": "Не использовать клиент СУБД",
     "ServerListInaccessible": "Список серверов СУБД недоступен"
   },
+  "Libraries/bgrtl/AdjustableValueList": {
+    "IncompatibleExternalListDataType": "Недопустимый тип данных внешнего списка значений.",
+    "IncompatibleInputDataType": "Недопустимый тип данных добавляемого значения."
+  },
   "Libraries/bgrtl/ArchiveManager": {
     "ErrCannotGetFilePath": "Не удалось получить путь до файла \"%s\"",
     "ErrExtractCannotCreateFolder": "Не удалось создать папку \"%s\" в процессе распаковки архива",
     "ErrExtractFileNameTaken": "Не удалось распаковать файл \"%s\", папка с таким именем уже существует",
-    "ErrExtractFolderNameTaken": "Не удалось создать папку \"%s\", файл с таким именем уже существует"
+    "ErrExtractFolderNameTaken": "Не удалось создать папку \"%s\", файл с таким именем уже существует",
+    "ErrReadOnly": "Нет прав на запись %s"
   },
   "Libraries/bgrtl/BetaTestingService": {
     "BetaTestingNameStarting": "LOGINOM_BETA_"
@@ -2780,7 +2804,8 @@
     "ErrDuplicateExcludedNodes": "В списке исключений найдены дубликаты: %s",
     "ErrNodeCantBeContinuous": "Узел \"%s\" типа \"%s\" не может быть непрерывным",
     "ErrOnlyContainerNodeCanHaveSubNodes": "Только узел, являющийся контейнером, может содержать дочерние узлы",
-    "RootNodeDisplayName": "Root"
+    "RootNodeDisplayName": "Root",
+    "SubNodes": "Подузлы"
   },
   "Libraries/bgrtl/DataTreeNodeDefsVendor": {
     "ErrInvalidUsageType": "Назначение \"%s\" недопустимо для настраиваемого узла \"%s\"",
@@ -2932,8 +2957,9 @@
   },
   "Libraries/bgrtl/FieldInfoLinks": {
     "ErrLinkedFieldInfoNotFound": "Поле с именем %s не найдено",
-    "ErrLinkedFieldInfoNotSpecified": "Ссылка на столбец или переменную не задана",
-    "ErrLinkedFieldInfoTypesMismatch": "Тип поля %s не совместим с типом исходного поля"
+    "ErrLinkedFieldInfoNotSpecified": "Ссылка на столбец, переменную или узел дерева данных не задана",
+    "ErrLinkedFieldInfoTypesMismatch": "Тип поля %s не совместим с типом исходного поля",
+    "ErrLinkedNodeInfoNotFound": "Узел по пути %s не найден"
   },
   "Libraries/bgrtl/FileMask": {
     "ACCDBFilesDesc": "База данных MS Access 2007",
@@ -3002,6 +3028,11 @@
     "ErrMountedDirectoryPathIsNotAbsolutePath": "Указанный путь к монтируемой директории не является абсолютным путём: \"%s\"",
     "ErrNoMountedDirectories": "Не смонтировано ни одной директории",
     "ErrParentFileStorageNotConnected": "Корневое хранилище файлов не подключено",
+    "ErrReadOnlyCreate": "Нет прав на запись для создания файла %s",
+    "ErrReadOnlyDelete": "Невозможно удалить файл \"%s\" из директории только для чтения",
+    "ErrReadOnlyDirCreate": "Невозможно создать директорию \"%s\" в директории только для чтения",
+    "ErrReadOnlyDirDelete": "Невозможно удалить директорию \"%s\" из директории только для чтения",
+    "ErrReadOnlyOpen": "Невозможно открыть файл \"%s\" на запись",
     "ErrTestConnection": "Ошибка проверки подключения",
     "LogRemoveDirectory": "Удаление директории %s со всем её содержимым"
   },
@@ -3086,12 +3117,13 @@
   },
   "Libraries/bgrtl/SemverUtils": {
     "BuildMetadata": "сборочные метаданные",
-    "ErrCaretRangeVersionMaskFormat": "Маска версии должна иметь формат: ^Мажорная[.Минорная[.Патч[-ПредрелизнаяВерсия]]]",
     "ErrIdentifierContainsInvalidCharacter": "Идентификатор \"%s\" содержит недопустимый символ: %s",
+    "ErrInvalidPreReleaseVersionMaskPartCount": "Маска предрелизной версии должна содержать 3 части",
     "ErrInvalidVersionMask": "\"%s\" не является допустимой маской версии",
+    "ErrInvalidVersionMaskPartCount": "Маска версии должна содержать от 1 до 3 частей",
     "ErrInvalidVersionNumber": "\"%s\" не является допустимым номером версии",
-    "ErrTildeRangeVersionMaskFormat": "Маска версии должна иметь формат: ~Мажорная[.Минорная[.Патч[-ПредрелизнаяВерсия]]]",
     "ErrVersionFormat": "Версия должна иметь формат: Мажорная.Минорная.Патч[-ПредрелизнаяВерсия][+СборочныеМетаданные]",
+    "ErrVersionMaskFormat": "Маска версии должна иметь формат: %sМажорная[.Минорная[.Патч[-ПредрелизнаяВерсия]]]",
     "ErrVersionPartContainsEmptyIdentifier": "Часть \"%s\" содержит пустой идентификатор: \"%s\"",
     "ErrVersionPartHasLeadingZero": "Элемент номера версии \"%s\" содержит ведущий нуль",
     "ErrVersionPartIsEmpty": "Часть \"%s\" является пустой строкой",
@@ -3203,6 +3235,9 @@
     "ErrWorkItemIsNull": "Ссылка на объект задачи не проинициализирована"
   },
   "Libraries/bgrtl/TimeZones": {
+    "ErrCantGetCurrentTimeZoneInfo": "Не удалось получить информацию по текущей временной зоне",
+    "ErrCantGetTimeZoneInfo": "Не удалось получить информацию по временной зоне %s",
+    "ErrCantGetTimeZoneList": "Не удалось получить список временных зон",
     "ErrCantOpenKey": "Ошибка при попытке прочитать ключ реестра %s: %s (код ошибки %d)"
   },
   "Libraries/bgrtl/Trees": {
@@ -3272,7 +3307,7 @@
   "Libraries/bgrtl/URIUtils": {
     "ErrInvalidDomainName": "Некорректное доменное имя",
     "ErrPunycodeOverflow": "Переполнение в алгоритме Punycode",
-    "MalformedUTF8PercentEncodedSequence": "Некорректно закодированная с процентами UTF8 последовательность"
+    "MalformedUTF8PercentEncodedSequence": "Некорректно закодированная с процентами UTF-8 последовательность"
   },
   "Libraries/bgrtl/Utils": {
     "DaysNick": "дн.",
@@ -3317,6 +3352,9 @@
     "ErrVendorAlreadyExist": "Невозможно добавить %s с меткой \"%s\" и идентификатором %s: в списке уже существует элемент с данным идентификатором",
     "VendorGroupMetaDesc": "группа поставщиков информации",
     "VendorMetaDesc": "поставщик информации"
+  },
+  "Libraries/bgrtl/WinProcEx": {
+    "ErrCannotCreateProcess": "Не удалось запустить \"%s\""
   },
   "Libraries/bgrtl/ZipArchive": {
     "ErrArchiveFormat": "Не удалось открыть, архив поврежден или имеет неизвестный формат",
@@ -3366,12 +3404,9 @@
   },
   "Libraries/Config/Config": {
     "ErrAttributeNotExist": "Атрибут %s не существует.",
-    "ErrConfigElementAlien": "Элемент конфигурации не принадлежит указанному списку",
     "ErrConfigElementByNameNotFound": "Элемент конфигурации с именем %s не найден",
-    "ErrRefToClassNotInitOrWrongClass": "Ссылка на коллекцию не проинициализирована или неверного класса",
     "ErrUnmatchedAttrType": "Обращение к значению атрибута %s типа %s как к значению типа %s",
-    "ErrVectorLengthOverflow": "Длина %d массива превышает допустимую границу %d",
-    "ErrWrongElementsClass": "Неверный класс списка узлов конфигурации"
+    "ErrVectorLengthOverflow": "Длина %d массива превышает допустимую границу %d"
   },
   "Libraries/Config/ConfigBackupManagers": {
     "AddAnnotationCaptionDef": "Добавлена заметка",
@@ -3379,23 +3414,36 @@
     "AddConnectionCaptionDef": "Добавлено подключение",
     "AddLinkCaption": "Добавлена связь \"%s.%s\" - \"%s.%s\"",
     "AddLinkCaptionDef": "Добавлена связь",
+    "AddModelUnitCaption": "Добавлен модуль \"%s\"",
+    "AddModelUnitCaptionDef": "Добавлен модуль",
     "AddNodeCaption": "Добавлен узел \"%s\"",
     "AddNodeCaptionDef": "Добавлен узел",
     "AddVendorCaption": "Добавлен компонент \"%s\"",
     "AddVendorCaptionDef": "Добавлен компонент",
     "AddViewCaption": "Добавлен визуализатор \"%s\"",
     "AddViewCaptionDef": "Добавлен визуализатор",
+    "ChangeAnnotationTextDef": "Исправлен текст заметки",
+    "ChangeDescriptionTextDef": "Исправлен текст комментария",
+    "ChangeLinkNameTextDef": "Исправлена метка связи",
+    "ChangeModelNameTextDef": "Исправлено имя модели",
+    "ChangeNodeNameTextDef": "Исправлено имя узла",
+    "ChangePortNameTextDef": "Исправлена метка порта и сокета",
+    "ChangeVendorNameTextDef": "Исправлено имя компонента",
     "ComposeGenericCaption": "Узлы объединены в подмодель \"%s\"",
     "ComposeGenericCaptionDef": "Узлы объединены в подмодель",
     "ConfigureNodeCaption": "Настроен узел \"%s\"",
     "ConfigureNodeCaptionDef": "Настроен узел",
     "ConfigureNodePortCaption": "Настроен порт \"%s\" узла \"%s\"",
     "ConfigureNodePortCaptionDef": "Настроен порт узла",
+    "ConfigureVendorCaption": "Настроен компонент \"%s\"",
+    "ConfigureVendorCaptionDef": "Настроен компонент",
     "DeleteAnnotationCaptionDef": "Удалена заметка",
     "DeleteConnectionCaption": "Удалено подключение \"%s\"",
     "DeleteConnectionCaptionDef": "Удалено подключение",
     "DeleteLinkCaption": "Удалена связь \"%s.%s\" - \"%s.%s\"",
     "DeleteLinkCaptionDef": "Удалена связь",
+    "DeleteModelUnitCaption": "Удален модуль \"%s\"",
+    "DeleteModelUnitCaptionDef": "Удален модуль",
     "DeleteNodeCaption": "Удален узел \"%s\"",
     "DeleteNodeCaptionDef": "Удален узел",
     "DeleteVendorCaption": "Удален компонент \"%s\"",
@@ -3409,8 +3457,18 @@
     "ErrNodeIsNil": "Узел не задан",
     "ExplodeGenericCaption": "Подмодель \"%s\" развернута",
     "ExplodeGenericCaptionDef": "Подмодель развернута",
+    "MoveAnnotationCaptionDef": "Перемещение заметки",
+    "MoveDescriptionCaption": "Перемещение комментария узла \"%s\"",
+    "MoveDescriptionCaptionDef": "Перемещение комментария",
     "MoveLinkCaption": "Перемещена связь \"%s.%s\" - \"%s.%s\"",
     "MoveLinkCaptionDef": "Перемещена связь",
+    "MoveNodeCaption": "Перемещение узла \"%s\"",
+    "MoveNodeCaptionDef": "Перемещение узла",
+    "ResizeAnnotationCaptionDef": "Изменение размера заметки",
+    "ResizeDescriptionCaption": "Изменение размера комментария узла \"%s\"",
+    "ResizeDescriptionCaptionDef": "Изменение размера комментария",
+    "RestoreLinkCaption": "Обновлена связь \"%s.%s\" - \"%s.%s\"",
+    "RestoreLinkCaptionDef": "Обновлена связь",
     "SetPackageVarsCaption": "Установлены переменные пакета \"%s\"",
     "SetPackageVarsCaptionDef": "Установлены переменные пакета"
   },
@@ -3432,6 +3490,15 @@
     "ErrUnknownConfigBinaryStream": "Неподдерживаемый поток данных конфигурации",
     "ErrUnsupportedConfigBinaryStreamVersion": "Неподдерживаемая версия %d потока данных конфигурации"
   },
+  "Libraries/Config/ConfigDiff": {
+    "ErrPatchBackwards": "Фатальная ошибка при применении патча для восстановления конфигурации назад",
+    "ErrPatchForwards": "Фатальная ошибка при применении патча для восстановления конфигурации вперед",
+    "ErrPatching": "Фатальная ошибка при сборке патча",
+    "ErrPatchingAttributeDoesntExist": "Ошибка при применении патча в элементе \"%s\": Атрибут \"%s\" не существует",
+    "ErrPatchingConfigMismatch": "Ошибка при применении патча в элементе \"%s\": несоответствие конфигурации патчу, количество элементов в конфигурации %d, количество элементов в патче %d",
+    "ErrPatchingConfigNameMismatch": "Ошибка при применении патча в элементе \"%s\": несоответствие конфигурации патчу, имя дочернего элемента (%d) в патче \"%s\", имя дочернего элемента в конфигурации \"%s\"",
+    "ErrPatchingConfigOutOfBounds": "Ошибка при применении патча в элементе \"%s\": несоответствие конфигурации патчу, индекс элемента в патче %d, количество элементов конфигурации %d"
+  },
   "Libraries/Config/ConfigFile": {
     "ErrLoadConfigFile": "Ошибка загрузки файла конфигурации: %s",
     "ErrSaveConfigFile": "Ошибка сохранения файла конфигурации: %s"
@@ -3442,7 +3509,6 @@
     "ErrElementByNameNotFound": "Элемент схемы с именем \"%s\" не найден.",
     "ErrItemNameNotFound": "Элемент перечисления с именем \"%s\" не найден.",
     "ErrSameAttributeAndElementName": "Тип схемы \"%s\" содержит атрибут и элемент с одинаковым именем \"%s\"",
-    "ErrTypeByNameNotFound": "Тип с именем \"%s\" не найден.",
     "ValueDesc": "Значение"
   },
   "Libraries/Config/ConfigUtils": {
@@ -3563,9 +3629,26 @@
     "VendorCaption": "PostgreSQL",
     "VendorDesc": "СУБД PostgreSQL"
   },
+  "Libraries/DBConnection/UniDAC/RedDBUniDACDBConnectionVendor": {
+    "VendorCaption": "РЕД База Данных",
+    "VendorDesc": "СУБД РЕД База Данных"
+  },
   "Libraries/DBConnection/UniDAC/SQLiteUniDACDBConnectionVendor": {
     "VendorCaption": "SQLite",
     "VendorDesc": "БД SQLite"
+  },
+  "Libraries/Email/Email": {
+    "EmailErrorLogMsg": "Ошибка отправки Email",
+    "EmailInfoLogMsg": "Отправлен Email"
+  },
+  "Libraries/Email/EmailConfigurator": {
+    "ConnectionSecurity": "Безопасность соединения",
+    "From": "От кого",
+    "NoCheckCertificate": "Не проверять сертификат сервера",
+    "Pass": "Пароль",
+    "Port": "Порт сервера электронной почты",
+    "ServerAddr": "Сервер электронной почты (SMTP)",
+    "User": "Имя пользователя"
   },
   "Libraries/FileConnection/ExportFileModelComponentEngine": {
     "ErrFileNameEmpty": "Имя файла не может быть пустым"
@@ -3626,6 +3709,79 @@
   },
   "Libraries/libxml2/LibXslt": {
     "LibXsltNotLoaded": "Библиотека %s не найдена"
+  },
+  "Libraries/LLM/LLM": {
+    "ErrUnknownText": "Неизвестная ошибка",
+    "TestPrompt": "Ответь одним словом: OK",
+    "TestResponseError": "Ошибка ответа от LLM: %s",
+    "WarnLLMNotConfigured": "LLM не настроено"
+  },
+  "Libraries/LLM/LLMAnthropic": {
+    "ErrLengthTruncated": "Ответ модели обрезан из-за лимита токенов (увеличьте MaxTokens или уменьшите контекст)",
+    "ErrMessagesEmpty": "Необходимо хотя бы одно сообщение"
+  },
+  "Libraries/LLM/LLMChat": {
+    "ErrContextOverflow": "Контекст превышает бюджет модели (%d токенов из %d доступных). Сократите историю диалога или уменьшите MaxTokens.",
+    "ErrInternal": "Внутренняя ошибка при обработке запроса.",
+    "ErrOAuth": "Не удалось получить токен доступа GigaChat. Проверьте Authorization Key и доступ к OAuth-серверу.",
+    "LLMRequest": "LLM запрос",
+    "LogChatCanceled": "LLM запрос отменён",
+    "LogChatCompleted": "LLM запрос завершён",
+    "LogChatFailed": "LLM запрос завершился с ошибкой",
+    "LogChatStarted": "LLM запрос",
+    "LogContextOverflow": "LLM контекст превышает бюджет модели",
+    "RequestCanceled": "Запрос отменён"
+  },
+  "Libraries/LLM/LLMClient": {
+    "ErrAuth": "Ошибка аутентификации провайдера",
+    "ErrBaseUrlEmpty": "Базовый URL не задан",
+    "ErrBuildJson": "Не удалось сформировать запрос к модели.",
+    "ErrDisabled": "Функционал запроса к LLM отключен",
+    "ErrInvalidJson": "Провайдер вернул некорректный JSON",
+    "ErrLengthTruncated": "Ответ модели обрезан из-за лимита токенов (увеличьте MaxTokens или уменьшите контекст)",
+    "ErrMaxTokens": "Параметр MaxTokens должен быть больше нуля",
+    "ErrMaxTokensExceedsContext": "Максимальные выходные токены должны быть меньше окна контекста",
+    "ErrMessagesEmpty": "Необходимо хотя бы одно сообщение",
+    "ErrModelEmpty": "Название модели не должно быть пустым",
+    "ErrModelsEndpoint": "Ошибка получения списка моделей (HTTP %d). Проверьте базовый URL или укажите модель вручную.",
+    "ErrModelsHttp": "Ошибка получения списка моделей (HTTP %d): %s",
+    "ErrModelsInvalidJson": "Провайдер вернул некорректный JSON при получении списка моделей",
+    "ErrModelsTransport": "Ошибка соединения с провайдером при получении списка моделей",
+    "ErrPermission": "Провайдер отклонил запрос (нет доступа)",
+    "ErrProviderHttp": "Внутренняя ошибка провайдера (HTTP %d)",
+    "ErrRateLimit": "Превышен лимит запросов провайдера. Подождите несколько секунд и повторите.",
+    "ErrRejectedHttp": "Провайдер отклонил запрос (HTTP %d)",
+    "ErrTemperature": "Temperature должно быть в диапазоне [0..2]",
+    "ErrTimeout": "TimeoutMS должно быть в диапазоне [1000..600000]",
+    "ErrTimeoutRemote": "Превышен тайм-аут запроса к провайдеру",
+    "ErrTokenEmpty": "API-токен обязателен для этого провайдера",
+    "ErrTransport": "Не удалось установить соединение с провайдером. Проверьте сеть, параметры прокси и базовый URL.",
+    "LogHttp401": "LLM HTTP 401, повтор запроса",
+    "LogHttpRequest": "LLM HTTP %s %s",
+    "LogModelsFail": "LLM ошибка получения списка моделей",
+    "LogResponseTruncated": "LLM ответ обрезан лимитом токенов"
+  },
+  "Libraries/LLM/LLMConfigurator": {
+    "ApiToken": "API-токен",
+    "BaseUrl": "Базовый адрес провайдера LLM",
+    "ContextWindowTokens": "Размер контекстного окна модели",
+    "Enabled": "Включить интеграцию с ИИ",
+    "MaxTokens": "Максимальное количество токенов в ответе",
+    "Model": "Название модели",
+    "NoCheckCertificate": "Не проверять сертификат сервера",
+    "Provider": "Тип API",
+    "ReasoningEffort": "Уровень рассуждения",
+    "Scope": "GigaChat OAuth scope",
+    "SendRealData": "Разрешить передачу реальных данных в LLM",
+    "Temperature": "Степень вариативности",
+    "TimeoutMS": "Тайм-аут запроса в миллисекундах"
+  },
+  "Libraries/LLM/LLMContext": {
+    "ContextWindowRequired": "Окно контекста должно быть больше нуля",
+    "MaxOutputTokensExceedsContext": "Максимальные выходные токены должны быть меньше окна контекста",
+    "MaxOutputTokensRequired": "Максимальное количество выходных токенов должно быть больше нуля",
+    "MessagesRequired": "Необходимо хотя бы одно сообщение",
+    "NoContextBudget": "В окне контекста не осталось бюджета для входных сообщений"
   },
   "Libraries/Log/Logger_Journald": {
     "LibSystemdNotLoaded": "Не найдена библиотека libsystemd.so"
@@ -3827,9 +3983,6 @@
     "ErrCannotDeleteDerivedSocket": "Удаление производных портов невозможно",
     "ErrCannotDeleteDerivedVendors": "Удаление производных компонентов невозможно"
   },
-  "Libraries/Model/FilterNodeCreator": {
-    "ErrFilterDataVendorNotCreated": "В текущем контексте нельзя создать компонент фильтрации данных"
-  },
   "Libraries/Model/Generic/ModelGenericComponent": {
     "ErrInputSocketDefsEmptyName": "Не задано имя следующих входов: ",
     "ErrOnlySinglePortCanHaveEmptyName": "Имя порта можно не задавать, только если порт является единственным",
@@ -3932,6 +4085,7 @@
   },
   "Libraries/Model/ModelNodesCopyUtils": {
     "CopyNodesCaption": "Скопированы узлы",
+    "DeleteNodesCaption": "Вырезаны узлы",
     "ErrAnnotationNotConfigurable": "Не удалось создать копию заметки с GUID: %s",
     "ErrCantPasteBaseInsideDerived": "Невозможно переместить базовый компонент \"%s\" внутрь производного узла \"%s\".",
     "ErrCantPasteDerivedInsideBase": "Невозможно переместить производный узел \"%s\" внутрь базового узла \"%s\"",
@@ -3970,6 +4124,7 @@
     "ErrPackageNameInvalidCharacter": "Имя пакета \"%s\" содержит недопустимый символ \"%s\"",
     "ErrPackageNameInvalidFirstCharacter": "Имя пакета \"%s\" начинается с недопустимого символа \"%s\"",
     "ErrPackageNotFoundByFileName": "Не удалось найти пакет %s",
+    "ErrPackageVersionNotCompatibleToLinkVersion": "Версия пакета %s не совместима с версией, указанной в настройках ссылки: %s",
     "ErrPackageWithNameLinkAlreadyExists": "Ссылка на пакет с именем \"%s\" уже существует",
     "ErrReviveExceptions": "При восстановлении ссылки на пакет с именем %s и версией %s возникли ошибки",
     "ErrVariableNamesAndValuesCountMustBeEqual": "Количество имён и значений переменных должно быть одинаковым",
@@ -4045,10 +4200,16 @@
     "ActivateModelNodesProcess": "Активация узлов",
     "AddInputSocketCaption": "Добавлен вход \"%s\" к узлу \"%s\"",
     "AddOutputSocketCaption": "Добавлен выход \"%s\" к узлу \"%s\"",
+    "BackupGenericModel": "Перемещение узлов",
+    "BackupGenericViews": "Восстановление визуализаторов",
+    "BackupLinks": "Обновление связей",
     "ComponentOutputPort": "Компонент",
+    "ComposeGenericModel": "Узлы свернуты в подмодель",
     "CopyNodeCaption": "Скопирован элемент \"%s\"",
     "DeleteElementsCaption": "Удалены элементы",
     "DeleteInputSocketCaption": "Удален вход \"%s\" узла \"%s\"",
+    "DeleteLinksCaption": "Удалены связи",
+    "DeleteNodesCaption": "Удалены узлы",
     "DeleteOutputSocketCaption": "Удален выход \"%s\" узла \"%s\"",
     "DependentNodeOutputPort": "Зависимые узлы",
     "ErrActivateFromWebServiceCanceled": "Обработка запроса отменена",
@@ -4094,8 +4255,10 @@
     "LogActivatePortSuccess": "Активирован порт \"%s\" узла \"%s\" GUID=%s Количество строк=%d",
     "LogActivatePortUnknownRowCountSuccess": "Активирован порт \"%s\" узла \"%s\" GUID=%s Количество строк недоступно",
     "LogDeactivateNode": "Деактивирован узел \"%s\" GUID=%s",
+    "LogNodeActivationCancelled": "Отмена активации узла \"%s\" GUID=%s",
     "LogNodeActivationError": "Ошибка активации узла \"%s\" GUID=%s",
     "LogNodeLoadingError": "Ошибка загрузки узла \"%s\" GUID=%s",
+    "LogPackagedNodeActivationCancelled": "Отмена активации узла \"%s\" GUID=%s Пакет=%s",
     "LogPackagedNodeActivationError": "Ошибка активации узла \"%s\" GUID=%s Пакет=%s",
     "LogPackageName": "Пакет=%s",
     "ResetModelNodeConfiguration": "У узла \"%s\" восстановлена исходная конфигурация",
@@ -4186,10 +4349,17 @@
   "Libraries/Model/Views/ModelViewDataSourceEngine": {
     "ErrNotDefinedInputDataSource": "Не определен входной набор данных"
   },
+  "Libraries/Model/Views/ModelViewVariables": {
+    "InputVariables": "Переменные"
+  },
+  "Libraries/Model/Views/ModelViewVariablesEngine": {
+    "ErrNotDefinedInputVariables": "Не определены входные переменные"
+  },
   "Libraries/Model/Views/ModelViewVendorGroupsCommon": {
     "DefaultVendorGroupCaption": "Общие",
     "DiagramVendorGroupCaption": "Диаграммы",
-    "TableDataVendorGroupCaption": "Табличное представление"
+    "TableDataVendorGroupCaption": "Табличное представление",
+    "VariablesVendorGroupCaption": "Переменные"
   },
   "Libraries/Model/WebServiceInputNode/WebServiceInputNodeComponent": {
     "ErrColumnDataTypeChanged": "Изменился тип данных столбца \"%s\"",
@@ -4312,9 +4482,7 @@
     "ErrUniqueValuesSyncConflict": "Данные входного набора несовместимы с настройками нормализации"
   },
   "Libraries/Normalization/TuneNormColumnDefs": {
-    "ErrNilStatInfoProvider": "Передан пустой провайдер статистической информации колонок",
-    "ErrTuneNormColumnDefsVendorNotSet": "Вендор настраиваемых полей с нормализацией не установлен",
-    "ErrWrongConstructor": "Вызван неправильный конструктор коллекции колонок"
+    "ErrTuneNormColumnDefsVendorNotSet": "Вендор настраиваемых полей с нормализацией не установлен"
   },
   "Libraries/Normalization/TuneNormDataSource": {
     "CreateInDataProcessCaption": "Подготовка входного набора данных",
@@ -4339,6 +4507,7 @@
     "AuthEndpoint": "URL точки аутентификации",
     "AutoGetToken": "Автоматическое получение токена",
     "ClaimsToVariables": "Клеймы, извлекаемые в переменные",
+    "ClientAuthMethod": "Метод аутентификации клиента",
     "DefaultUserRole": "Роль нового пользователя",
     "FoldersClaim": "Клейм списка общих папок",
     "NoCheckCertificate": "Не проверять сертификат сервера",
@@ -4346,9 +4515,11 @@
     "OpenIDProviderName": "Текст кнопки входа",
     "OpenIDScope": "Область видимости",
     "OpenIDSecret": "Ключ клиента",
+    "ReadOnlyFoldersClaim": "Клейм списка папок только для чтения",
     "RedirectURI": "Адрес получателя токена",
     "ResponseMode": "Формат ответа на запрос аутентификации",
     "RolesClaim": "Клейм списка ролей",
+    "SecretsClaim": "Клейм списка общих секретов",
     "TokenEndpoint": "URL запроса токена",
     "UpdateUserName": "Обновлять полное имя пользователя",
     "UpdateUserRole": "Обновлять роль пользователя",
@@ -4373,8 +4544,6 @@
   },
   "Libraries/Optimization/Optimizer": {
     "ErrFunctionTypeNotSupported": "Целевые функции с возвращаемым значением типа %s не поддерживаются методом %s",
-    "ErrMethodAlreadyRegistered": "Реализация метода %s уже зарегистрирована",
-    "ErrMethodNotImplemented": "Метод %s не реализован",
     "ErrMethodRequiresParameters": "Метод %s требует дополнительной настройки",
     "ErrSingleParameterRequired": "Метод %s может проводить оптимизацию только по одному параметру",
     "ErrStepIsNull": "Не задан очередной шаг стратегии",
@@ -4561,13 +4730,43 @@
     "XSDFilesConnectionVendorCaption": "Набор XSD-схем",
     "XSDFilesConnectionVendorDesc": "Подключение к набору XSD-схем, расположенных в файловом хранилище"
   },
+  "Server/ServerCliUnit": {
+    "CommandLineSEKFmt": "Использование: %s rotate-sek <ключи>",
+    "ErrConfigDirNotFoundFmt": "Директория конфигурации не найдена: %s",
+    "ErrConfigFileDecryptFmt": "Секрет файла конфигурации не расшифровывается старым мастер-ключом: %s",
+    "ErrConfigFileLoadFmt": "Не удалось прочитать файл конфигурации (файл поврежден или не соответствует формату): %s",
+    "ErrConfigFileSaveFmt": "Не удалось сохранить файл конфигурации: %s",
+    "ErrFileNotFoundFmt": "Файл \"%s\" с мастер-ключом не найден",
+    "ErrFileReadFmt": "Ошибка при чтении файла \"%s\": %s",
+    "ExampleTitle": "Пример:",
+    "InfoConfigFileSkippedFmt": "Файл конфигурации пропущен (отсутствует или не содержит секрета): %s",
+    "InfoRotateSEKSummaryFmt": "Файлов конфигурации: %d, перешифровано: %d, пропущено: %d, старый формат: %d, ошибок: %d",
+    "OptionConfigDirDesc": "Директория с файлами конфигурации сервера (обязательный параметр)",
+    "OptionDryRunSEKDesc": "Проверка чтения файлов конфигурации под старым ключом без записи",
+    "OptionNewKeyDesc": "Имя файла с новым мастер-ключом в base64, 44 символа (32 байта) (обязательный параметр)",
+    "OptionOldKeyDesc": "Имя файла с текущим мастер-ключом в base64, 44 символа (32 байта) (обязательный параметр)",
+    "Switches": "<Ключи>",
+    "WarnConfigFileLegacyFmt": "Внимание: секрет файла конфигурации хранится в старом формате (не зашифрован мастер-ключом), файл не изменен: %s",
+    "WarnRotateSEKRestart": "Внимание: секреты файлов конфигурации перешифрованы новым мастер-ключом. Ключ должен быть заменен в файле %s в каталоге secrets, либо задайте параметр %s, иначе сервер не сможет их расшифровать. Выполните перезапуск сервера."
+  },
   "Server/ServiceConsts": {
     "ServiceDisplayName": "LoginomServer",
     "ServiceName": "loginom"
   },
   "Server/SocketRemoteDeductorServer": {
+    "ErrCouldNotLoadCertificateFromFile": "Не удалось загрузить сертификат из файла \"%s\"",
+    "ErrCouldNotLoadDnsNamesFromCertificateFile": "Не удалось загрузить DNS имена из файла сертификата \"%s\"",
     "LogUserLockedSession": "Пользователь заблокировал сессию",
     "LogUserUnlockedSession": "Пользователь разблокировал сессию"
+  },
+  "Studio/ConfigSEKRotator": {
+    "LogFileDecryptErr": "Секрет файла конфигурации не расшифровывается старым мастер-ключом",
+    "LogFileLegacy": "Секрет файла конфигурации хранится в старом формате и не требует ротации",
+    "LogFileParseErr": "Файл конфигурации поврежден или не соответствует ожидаемому формату",
+    "LogFileReadErr": "Не удалось прочитать файл конфигурации",
+    "LogFileRotated": "Секрет файла конфигурации перешифрован новым мастер-ключом",
+    "LogFileSaveErr": "Не удалось сохранить файл конфигурации",
+    "LogFileSkipped": "Файл конфигурации пропущен (не содержит секрета)"
   },
   "Studio/Converters/Converter_201805281036_NeuralNet_SummarySocket": {
     "SummarySocketDisplayName": "Сводка"
@@ -4616,6 +4815,7 @@
     "ChangePassException": "Пароль пользователя должен быть изменен",
     "ChangePassNotAllowed": "Пароль можно менять только у пользователей с локальной аутентификацией",
     "EnteredMaintenanceMode": "Сервер введён в режим обслуживания",
+    "EnvVarEncryptionMasterKey": "LOGINOM_ENCRYPTION_MASTER_KEY",
     "ErrAccessDenied": "Отказано в доступе",
     "ErrApplicationModeRunNotAllowed": "У текущего пользователя отсутствуют права на пакетное выполнение",
     "ErrCannotCreateDirectory": "Не удалось создать директорию \"%s\"",
@@ -4633,9 +4833,13 @@
     "ErrFailedToRestorePackage": "Не удалось восстановить пакет %s",
     "ErrFileAlreadyEditing": "Невозможно сохранить пакет в файл \"%s\". Этот файл уже используется другим процессом",
     "ErrFileNameNotSpecified": "Не указано имя файла",
+    "ErrInvalidEncryptionMasterKey": "Неверный формат %s: ожидается Base64-строка (32 байта).",
     "ErrInvalidModelLockCookieOwner": "Некорректный владелец Cookie блокировки узлов сценария",
     "ErrInvalidPath": "Некорректный путь к файлу: \"%s\"",
+    "ErrInvalidTimeZoneId": "Недопустимый идентификатор временной зоны: %s",
     "ErrLocaleNotSupported": "Локаль \"%s\" не поддерживается системой",
+    "ErrMasterKeyFileNameEmpty": "Не задан путь к файлу мастер-ключа",
+    "ErrMasterKeyFileWrite": "Не удалось записать мастер-ключ в файл %s",
     "ErrModelNodeNotFound": "Узел %s не найден",
     "ErrMustRestoreReferencedPackage": "Невозможно восстановить зависимый пакет %s, не восстанавливая пакет %s, на который он ссылается",
     "ErrNoPublishedNodes": "Пакет не содержит ни одного опубликованного узла",
@@ -4654,15 +4858,19 @@
     "ErrSessionBackupAlreadyDeleted": "Данная резервная копия сессии уже была удалена другим клиентом из-под текущей учётной записи",
     "ErrSessionBackupAlreadyRestored": "Данная резервная копия сессии уже была восстановлена другим клиентом из-под текущей учётной записи",
     "ErrSessionBackupModified": "Данная резервная копия сессии была изменена другим клиентом из-под текущей учётной записи",
+    "ErrSetLimitMB": "Не удалось применить лимит памяти аллокатора = %dM",
+    "ErrUnsetLimitMB": "Не удалось снять лимит памяти аллокатора",
     "ErrUpdatePublishedPackageErrors": "При обновлении публикации пакета %s возникли ошибки",
     "LeftMaintenanceMode": "Сервер выведен из режима обслуживания",
     "LicSessionCountExceeded": "Превышено количество сессий, допустимых по вашей лицензии",
     "LogChangePassFailed": "Не удалось изменить пароль у пользователя %s",
+    "LogEmailCaption": "Email",
     "LogFailedLogin": "Не удалось войти в учетную запись %s",
     "LogFailedToken": "Не удалось войти в учетную запись",
     "LogFailedTokenVariables": "Ошибка подготовки переменных из OpenID токена",
     "LogFileCreatedBy": "Лог-файл создан %s %s",
     "LogLDAPCaption": "LDAP",
+    "LogLLMCaption": "LLM",
     "LogLoggingCaption": "Логирование",
     "LogMaintenanceStateUnchanged": "Статус режима обслуживания не изменился",
     "LogOpenIDCaption": "OpenID",
@@ -4710,23 +4918,30 @@
   },
   "Studio/DeductorServerSettings": {
     "AdminMultiSessionRestriction": "Ограничение мультисессионности для администраторов",
+    "AllocatorRAMLimitMB": "Лимит памяти аллокатора (МБ)",
+    "AllocatorRAMLimitRatio": "Лимит памяти аллокатора (доля от RAM)",
     "AllowedImageURLs": "Разрешенные URL для загрузки изображений при отображении их в Markdown",
     "AllowedLinkURLs": "Разрешенные URL для кликабельных ссылок в Markdown",
+    "AllowedOrigins": "Разрешенные значения заголовка Origin при подключении к WebSocket",
+    "AllowedOriginsFromCertificate": "Получать разрешенные значения заголовка Origin из сертификата",
     "AlwaysVerifyHTTPSCerts": "Всегда проверять сертификаты HTTPS",
     "AlwaysVerifySSLCerts": "Всегда проверять все сертификаты",
     "DeactivateUpstreamOnCompletion": "Деактивация групп узлов по завершении",
     "DisableUserMultiSession": "Запрет мультисессионности для пользователей",
+    "ErrPrepareAllowedOrigins": "Возникла ошибка при обработке разрешенных значений заголовка Origin",
     "FailedLoginCountLimit": "Лимит попыток ввода пароля",
     "FailedLoginTimeout": "Тайм-аут ввода пароля",
     "IdleDisconnectTimeout": "Тайм-аут закрытия сессии",
     "IdleLockTimeout": "Тайм-аут блокировки сессии",
+    "MaxBackupPointsPerPackage": "Максимальное количество точек восстановления (на пакет)",
     "MaxSchedulerHistoryDays": "Хранение истории планировщика (дней)",
+    "MountUserHomeDirs": "Личные папки для каждого пользователя",
     "PackagePoolSize": "Размер пула пакетов",
     "PreferOpenSSLOverSChannelForHTTPS": "OpenSSL приоритетнее SChannel для HTTPS",
     "ProhibitReconnectChangeIP": "Переподключаться только с текущего IP",
     "PublishedPackagesUpdatePeriod": "Период проверки изменения веб-сервисов",
-    "RAMLimitKB": "Максимум используемой памяти (КБ)",
-    "RAMLimitRatio": "Доля используемой памяти",
+    "RAMLimitKB": "Лимит памяти ОС (КБ)",
+    "RAMLimitRatio": "Лимит памяти ОС (доля от RAM)",
     "ReconnectRequiresAuth": "Требовать аутентификацию при переподключении",
     "SessionBackupDirectory": "Резервные копии сессий",
     "SessionKeepAlive": "Время жизни сессии после разрыва",
@@ -4755,12 +4970,14 @@
   "Studio/DeductorUsers": {
     "AllowedApplicationModes": "Разрешённые режимы работы приложения",
     "AllowPasswordSave": "Разрешить сохранять пароль к БД",
+    "AllowPersonalSecrets": "Разрешить использование личных секретов",
     "AllowPublish": "Разрешить публикацию пакетов",
     "AuthMode": "Способ аутентификации",
     "Blocked": "Заблокирован",
     "ErrAccessDenied": "Отказано в доступе",
     "ErrApplicationModeNotAllowed": "Не разрешено подключение в режиме \"%s\"",
     "ErrCannotDeleteStandardUserGroup": "Нельзя удалить стандартную группу",
+    "ErrDisableChangePassword": "Изменение пароля пользователем запрещено",
     "ErrFileStorageNotReadyYet": "Файловое хранилище пользователя пока не подготовлено",
     "ErrGetFullName": "Не удалось получить полное имя пользователя %s",
     "ErrInvalidPasswordHashInConfig": "Файл конфигурации содержит некорректный хеш пароля",
@@ -4774,6 +4991,7 @@
     "ErrMaxLengthPassword": "Пароль должен содержать максимум %d символов",
     "ErrNoUsersWithAdminPrivileges": "Не существует ни одного пользователя с правами администратора",
     "ErrOpenIDUserNotFound": "Пользователь не найден",
+    "ErrPermissionArrayMismatch": "Размер списка прав доступа не соответствует размеру списка пользователей",
     "ErrTokenUserName": "Не удалось получить имя пользователя",
     "ErrUserAlreadyDeleted": "Пользователь уже удалён",
     "ErrUserHasActiveSessions": "У пользователя %s есть активные сессии",
@@ -4786,10 +5004,13 @@
     "IsAdmin": "Администратор",
     "IsDesigner": "Проектирование сценариев",
     "IsViewer": "Просмотр отчетов",
+    "LogAccessReadOnly": "Только Чтение",
+    "LogAccessReadWrite": "Чтение и Запись",
     "LogAddGroup": "Добавлена группа %s",
     "LogAddUser": "Добавлен пользователь %s",
     "LogDeleteGroup": "Удалена группа %s",
     "LogDeleteUser": "Удален пользователь %s",
+    "LogDisableChangePassword": "Запретить смену пароля пользователем",
     "LogFailedLoginPeer": "Ошибка при аутентификации Peer",
     "LogFailedLoginPeerID": "Ошибка при аутентификации Peer (uid: %s)",
     "LogFailedLoginPeerRunModeOnly": "Аутентификация Peer возможна только в пакетном режиме",
@@ -4801,6 +5022,9 @@
     "SchedulerFullAccess": "Доступ ко всем задачам в планировщике",
     "UseGlobalFileStorage": "Использование глобального файлового хранилища",
     "UserMetaDesc": "Пользователь"
+  },
+  "Studio/LogMemoryManagerStats": {
+    "ErrMMLibFunctionNotAvailable": "Функция \"%s\" библиотеки менеджера памяти \"%s\" недоступна"
   },
   "Studio/PasswordPolicy": {
     "Digits": "Количество цифр",
@@ -4867,7 +5091,12 @@
     "LogStartJobSkippedMaintenanceState": "сервер находится в режиме обслуживания",
     "LogStartJobSkippedOverlappedExecution": "задача уже выполняется",
     "SchedulerJobMetaDesc": "Задача",
-    "SchedulerJobVariableMetaDesc": "Переменная"
+    "SchedulerJobVariableMetaDesc": "Переменная",
+    "TestEmailCaption": "Метка задачи",
+    "TestEmailError": "Тут может быть сообщение по ошибке",
+    "TestEmailMessage": "Тестовое письмо",
+    "TestEmailPackage": "Имя пакета",
+    "TestEmailUser": "Владелец задачи"
   },
   "Studio/SharedDirectories": {
     "ErrSharedDirectoryAlreadyDeleted": "Общая директория уже удалена",
@@ -4876,7 +5105,7 @@
     "ErrSharedDirectoryNameMustBeValid": "Имя общей директории не может содержать следующие символы: \\ / : * ? \" < > | и не может заканчиваться точкой или пробелом, а длина должна быть меньше 256.",
     "LogAddDirectory": "Создана общая директория %s",
     "LogDeleteDirectory": "Удалена общая директория %s",
-    "LogGroupPermissionsGranted": "Выданы права доступа к общей директории %s",
+    "LogGroupPermissionsChanged": "Изменены права доступа к общей директории %s",
     "LogGroupPermissionsRevoked": "Отозваны права доступа к общей директории %s",
     "LogNotFindDirectory": "Нельзя назначить права на отсутствующую общую директорию %s",
     "SharedDirectoryMetaDesc": "Общая директория"
@@ -4892,6 +5121,26 @@
     "UnixSocketMode": "Unix socket permissions",
     "WSPort": "WebSocket порт",
     "WSSPort": "WebSocket SSL/TLS порт"
+  },
+  "Studio/Vault": {
+    "AdminCanEditOnlyGlobal": "В режиме администратора для редактирования доступны только общие секреты.",
+    "ErrSecretIsNotConfiguring": "Секрет не находится в состоянии конфигурирования",
+    "ErrSecretNameMustBeValid": "Имя секрета может содержать латинские буквы, цифры и символы _ / + = . @ -,\nдолжно начинаться с буквы или символа _ и не может содержать \"::\".",
+    "ErrSecretNotInScripts": "Использование секрета \"%s\" в скриптах запрещено. Разрешите его в настройках этого секрета.",
+    "ErrVaultNilInstance": "Попытка инициализировать SecretVault с nil-экземпляром.",
+    "ErrVaultNotInitialized": "Глобальный менеджер секретов не был инициализирован. Вызовите InitializeVault перед использованием.",
+    "ErrVaultReinitialized": "Глобальный менеджер секретов уже инициализирован. Повторная инициализация запрещена.",
+    "LogAddSecret": "В хранилище секретов создан секрет с именем \"%s\", принадлежашй пользователю %s",
+    "LogCloneSecret": "В хранилище секретов клонирован секрет с именем \"%s\", принадлежавший пользователю %s",
+    "LogDeleteSecret": "Из хранилища секретов удален секрет с именем \"%s\", принадлежавший пользователю %s",
+    "LogEditSecret": "В хранилище секретов обновлен секрет с именем \"%s\", принадлежавший пользователю %s",
+    "LogForceEditSecret": "При перенастройке секрета с именем \"%s\", принадлежавшего пользователю %s, были принудительно перезаписаны изменения, внесённые в другой сессии.",
+    "LogGroupPermissionsGranted": "Выданы права доступа к общему секрету с именем \"%s\"",
+    "LogGroupPermissionsRevoked": "Отозваны права доступа к общему секрету с именем \"%s\"",
+    "LogSecretNotFound": "Нельзя назначить права на отсутствующий общий секрет %s",
+    "SecretItemMetaDesc": "Секрет",
+    "SharedSecretsEditDenied": "Общие секреты редактируются только в режиме администрирования.",
+    "UserCannotEditOtherUser": "Этот секрет принадлежит другому пользователю. Редактирование невозможно."
   },
   "Viewers/Browse/BrowseView": {
     "ErrExportBusy": "Нельзя экспортировать таблицу во время изменения данных",
@@ -4987,10 +5236,8 @@
   "Viewers/Cube/CubeChart": {
     "ErrAlreadyExists": "Факт с индексом отображения %d уже присутствует в диаграмме куба",
     "ErrDataType": "Нельзя использовать отображение факта с нечисловым типом данных в диаграмме куба",
-    "ErrHeadersNotCached": "Нельзя запросить данные до запроса имен заголовков",
-    "ErrNotExists": "Факт с индексом отображения %d отсутствует в диаграмме куба",
-    "MaxDotsCountDesc": "Максимальное количество точек",
-    "MaxSeriesCountDesc": "Максимальное количество серий"
+    "ErrNoHeaders": "Нельзя запросить данные без готовых индексов заголовков",
+    "ErrNotExists": "Факт с индексом отображения %d отсутствует в диаграмме куба"
   },
   "Viewers/Cube/CubeDimensions": {
     "ErrClipboardAdapterOpened": "Нельзя начать операцию с буфером обмена, пока не завершена текущая операция.",
@@ -5019,7 +5266,6 @@
   },
   "Viewers/Cube/CubeSummaries": {
     "CountCaseDisplayName": "Количество",
-    "DefExprDisplayName": "Выражение",
     "ErrCaseClassNotDynamic": "Факт не является вычисляемым",
     "ErrCaseFuncNotExist": "У факта \"%s\" отсутствует агрегация \"%s\"",
     "ErrCaseSubFuncNotExist": "У факта \"%s\" с агрегацией \"%s\" отсутствует отображение \"%s\"",
@@ -5088,8 +5334,6 @@
   },
   "Viewers/Detailing/Detailing": {
     "ErrDetailingViewDataSource": "Не удалось подготовить источник данных для детализации \"%s\"",
-    "ErrDetailingViewExecution": "Ошибка выполнения детализации \"%s\"",
-    "ErrDetailingViewInitialization": "Ошибка инициализации детализации \"%s\"",
     "ErrScopeMissing": "Не удалось получить контекст владельца при инициализации детализации \"%s\"",
     "GenericDetailingProcessCaption": "Детализация \"%s\"",
     "ManagerBrowse": "Таблица",
@@ -5243,6 +5487,14 @@
     "VendorCaption": "Статистика",
     "VendorDesc": "Отображение статистических показателей"
   },
+  "Viewers/Variables/VariablesView": {
+    "LogNewVariableFmt": "Во входном наборе данных появилось новая переменная с именем %s. Переменная добавлена к отображаемым переменным.",
+    "LogVariableNotFoundFmt": "Во входном наборе данных не найдена переменная с именем %s. Переменная удалена из отображаемых переменных."
+  },
+  "Viewers/Variables/VariablesViewVendor": {
+    "VendorCaption": "Переменные",
+    "VendorDesc": "Отображение переменных"
+  },
   "Warehouse2/DataWarehouseConnection": {
     "ErrTestConnection": "Ошибка проверки подключения"
   },
@@ -5251,59 +5503,66 @@
     "ErrDimensionFKNotFound": "Ссылка на измерение \"%s\" не найдена.\nИзмерение с первичным ключом \"%s\" в списке измерений не найдено.",
     "ErrExecSQL": "Ошибка при выполнении запроса к БД.",
     "ErrNotFoundVersionInfo": "Не удалось считать информацию о версии Deductor Warehouse.",
-    "ErrProcessFKIsNull": "Ссылка на процесс \"%s\" не найдена.\nНе указано значение внешнего ключа.",
-    "ErrProcessFKNotFound": "Ссылка на процесс \"%s\" не найдена.\nПроцесс с первичным ключом \"%s\" в списке процессов не найден.",
+    "ErrProcessFKIsNull": "Ссылка на таблицу фактов \"%s\" не найдена.\nНе указано значение внешнего ключа.",
+    "ErrProcessFKNotFound": "Ссылка на таблицу фактов \"%s\" не найдена.\nТаблица фактов с первичным ключом \"%s\" в списке таблиц фактов не найден.",
     "ErrSetMDItem": "Ошибка при чтении метаданных из БД.\nДля объекта с ID=%s, Имя=\"%s\"."
   },
   "Warehouse2/Deductor/DDWConnectionVendor": {
-    "DWConnectionVendorCaption": "Deductor Warehouse",
-    "DWConnectionVendorDesc": "Подключение к Хранилищу данных Deductor"
+    "DWConnectionVendorCaption": "Loginom DWH",
+    "DWConnectionVendorDesc": "Подключение к Хранилищу данных Loginom"
   },
   "Warehouse2/Deductor/DDWEngine": {
     "ErrDimensionValueIsNull": "В строке \"%d\" значение измерения \"%s\" [%s] пустое.",
     "ErrDimensionValueNotFound": "Значение \"%s\" не найдено среди значений измерения \"%s\" [%s].",
+    "ErrDropTable": "В процессе выполнения удаления таблицы связанной с объектом \"%s\" [%s] возникла ошибка.",
     "ErrEmptyData": "В процессе выполнения очистки данных объекта \"%s\" [%s] возникла ошибка.",
     "ErrLoadDataDimension": "В процессе выполнения загрузки данных в измерение \"%s\" [%s] возникла ошибка.",
-    "ErrLoadDataProcess": "В процессе выполнения загрузки данных в процесс \"%s\" [%s] возникла ошибка.",
-    "ErrLoadDataProcessCanceled": "Процесс выполнения загрузки данных в процесс \"%s\" [%s] был отменен пользователем. Данные в ХД не загружены. Восстановление ограничений и индексов не выполнено.",
-    "MsgDeleteDataProcess": "Удаление по измерению данных Процесса из Хранилища данных",
+    "ErrLoadDataProcess": "В процессе выполнения загрузки данных в таблицу фактов \"%s\" [%s] возникла ошибка.",
+    "ErrLoadDataProcessCanceled": "Процесс выполнения загрузки данных в таблицу фактов \"%s\" [%s] был отменен пользователем. Данные в ХД не загружены. Восстановление ограничений и индексов не выполнено.",
+    "MsgDeleteDataProcess": "Удаление по измерению данных таблицы фактов из Хранилища данных",
     "MsgDisableConstraintProcess": "Отключение индексов и ограничений.",
     "MsgEnableConstraintProcess": "Восстановление индексов и ограничений.",
-    "MsgGroupDataProcess": "Группировка данных Процесса перед загрузкой в Хранилище данных",
+    "MsgGroupDataProcess": "Группировка данных таблицы фактов перед загрузкой в Хранилище данных",
     "MsgGroupDeleteDimProcess": "Подготовка к удалению. Группировка данных по измерению.",
     "MsgLoadDataDimensionProcess": "Загрузка данных Измерения в Хранилище данных",
-    "MsgLoadDataProcess": "Загрузка данных Процесса в Хранилище данных",
+    "MsgLoadDataProcess": "Загрузка данных таблицы фактов в Хранилище данных",
     "MsgPrepareDimDataProcess": "Подготовка измерений перед загрузкой в Хранилище данных",
     "MsgRecordSkipDimValueIsNull": "Данные строки \"%d\" не добавлены в ХД. Значение измерения \"%s\" [%s] пустое.",
     "MsgStatisticsGatheringProcess": "Сбор статистики"
   },
   "Warehouse2/Deductor/DDWExportVendor": {
-    "VendorCaption": "Deductor Warehouse",
-    "VendorDesc": "Загрузка данных в Хранилище данных Deductor"
+    "VendorCaption": "Loginom DWH",
+    "VendorDesc": "Загрузка данных в Хранилище данных Loginom"
   },
   "Warehouse2/Deductor/DDWImportVendor": {
-    "VendorCaption": "Deductor Warehouse",
-    "VendorDesc": "Извлечение данных из Хранилища данных Deductor"
+    "VendorCaption": "Loginom DWH",
+    "VendorDesc": "Извлечение данных из Хранилища данных Loginom"
   },
   "Warehouse2/Deductor/Ver6/DW6Engine": {
+    "DWH7VersionName": "Loginom DWH",
+    "ErrCheckProcess": "Таблица фактов \"%s\" [%s] должна содержать хотя бы %d измерение.",
     "ErrDataNotLoad": "Данные в ХД не загружены.\nВозможные причины:\nFirebird - пробелы в конце строковых измерений;\nMS SQL - не учитывает регистр букв строковых измерений.\nЕсли было выставлено удаление данных по измерению - эти данные удалены из ХД.\nВозникла ошибка при восстановлении ограничений и индексов",
-    "ErrRebuildCube": "В процессе выполнения обновления куба \"%s\" [%s] возникла ошибка.",
+    "ErrRebuildCube": "В процессе выполнения обновления представления \"%s\" [%s] возникла ошибка.",
     "MsgMoreLengthName": "Слишком длинное имя поля \"%s\".\nМогут возникнуть ошибки при выполнении SQL-запросов к ХД.",
     "MsgMoreLengthPrefix": "Слишком длинное значение префикса \"%s\".\nМогут возникнуть ошибки при выполнении SQL-запросов к ХД.",
-    "MsgRebuildCube": "Обновить Кубы в Хранилище данных",
+    "MsgRebuildCube": "Обновить представления в Хранилище данных",
     "MsgReservedName": "Имя поля \"%s\" совпадает с зарезервированными словами.\nМогут возникнуть ошибки при выполнении SQL-запросов к ХД."
   },
   "Warehouse2/Deductor/Ver6/FBDDWConnectionVendor": {
-    "DWConnectionVendorCaption": "Deductor Warehouse [Firebird]",
-    "DWConnectionVendorDesc": "Подключение к Хранилищу данных Deductor на СУБД Firebird"
+    "DWConnectionVendorCaption": "Loginom DWH [Firebird]",
+    "DWConnectionVendorDesc": "Подключение к Хранилищу данных Loginom на СУБД Firebird"
   },
   "Warehouse2/Deductor/Ver6/MSSQLDDWConnectionVendor": {
-    "DWConnectionVendorCaption": "Deductor Warehouse [MS SQL]",
-    "DWConnectionVendorDesc": "Подключение к Хранилищу данных Deductor на СУБД MS SQL"
+    "DWConnectionVendorCaption": "Loginom DWH [MS SQL]",
+    "DWConnectionVendorDesc": "Подключение к Хранилищу данных Loginom на СУБД MS SQL"
   },
   "Warehouse2/Deductor/Ver6/OraDDWConnectionVendor": {
-    "DWConnectionVendorCaption": "Deductor Warehouse [Oracle]",
-    "DWConnectionVendorDesc": "Подключение к Хранилищу данных Deductor на СУБД Oracle"
+    "DWConnectionVendorCaption": "Loginom DWH [Oracle]",
+    "DWConnectionVendorDesc": "Подключение к Хранилищу данных Loginom на СУБД Oracle"
+  },
+  "Warehouse2/Deductor/Ver6/PgDWConnectionVendor": {
+    "DWConnectionVendorCaption": "Loginom DWH [PostgreSQL]",
+    "DWConnectionVendorDesc": "Подключение к Хранилищу данных Loginom на PostgreSQL"
   },
   "Warehouse2/DWConnectionVendor": {
     "DWConnectionVendorCaption": "Data Warehouse",
@@ -5351,7 +5610,8 @@
   },
   "Warehouse2/MDTree": {
     "ErrColumnCantBeContinuous": "Объект \"%s\" типа \"%s\" не может быть непрерывным",
-    "ErrMismatchVersionInfo": "Версии Deductor Warehouse не совпадают. Компонент: \"%s\". БД ХД: \"%s\"",
+    "ErrDatabaseIsNotDWH": "Подключенная база данных не является хранилищем данных",
+    "ErrMismatchVersionInfo": "Версия \"%s\" в базе данных не совместима с версией \"%s\" подключения",
     "ErrNodeTypeExist": "Уже есть подузел указанного типа \"%s\""
   }
 }
