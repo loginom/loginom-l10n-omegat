@@ -27,6 +27,8 @@ String	String	последовательность символов.
 Уровень логирования	Logging level
 Выходной набор	Output dataset
 Число e	e constant
+В заданной степени	In the given degree
+Константы "ПИ"	pi constant
 Логарифм	Logarithm
 Аргумент	Argument
 Подстрока	Substring
@@ -35,18 +37,18 @@ String	String	последовательность символов.
 Накапливающаяся сумма	Cumulative sum
 Постоянная	Constant
 Недопустимый тип данных	Invalid data type
-пакет	package
-не удалось подключиться к серверу	server connection failed
-ряд	series
-метка	caption
+Пакет	Package
+Не удалось подключиться к серверу	Server connection failed
+Ряд	Series
+Заголовок	Caption
+Метка	Caption
 Вернуть изменения до точки	Rollback to backup point
 Выходной набор	Output dataset
 Настройка	Configure, configuring
 Настройки	Settings
-общая папка	shared folder
-общий пакет	shared package
-запрос	request	Запрос данных по сети SOAP Request , REST Request...
-запрос	query	Запрос к базе данных
+Общая папка	Shared folder
+Запрос	Request	Запрос данных по сети SOAP Request , REST Request...
+Запрос	Query	Запрос к базе данных
 Синхронизатор	Synchronizer
 Исследование	Exploration
 Подмножество	Subset
@@ -78,6 +80,7 @@ String	String	последовательность символов.
 Запрещено	Forbidden
 Порог разделения кластеров	Cluster splitting significance threshold
 Соединение нескольких наборов	Combine several datasets
+Разгруппируемое	Ungroupable
 Приостановить автовычисление	Defer layout update
 Формирование множеств	Selection of sets
 Модель не построена	Model is not trained
@@ -139,7 +142,7 @@ XSD-схема на входе	Input XSD schema
 Количество	Count
 Неверный тип данных	Invalid data type
 Дополнить таблицу данными	Append data to table
-Не удалось	failed to
+Не удалось	Failed
 Пакет	Package
 Настройки соответствия	Mapping settings
 Фильтр строк	Row filter
@@ -167,6 +170,7 @@ XSD-схема на входе	Input XSD schema
 Режим включенных/исключенных значений	Inclusive/exclusive filter
 Время жизни на время транзакции при неактивности	Idle-in-transaction timeout
 Не удалось получить путь к…	Failed to get path to…
+Ошибка при….	Error while….+ing
 Предпросмотр	Preview
 Тип кавычек	Identifier quotes
 Диапазон	Bin	Для квантования и конечных классов bin. Но для других контекстов возможно нет.
@@ -200,6 +204,7 @@ XSD-схема на входе	Input XSD schema
 Заданные итерации	Given iterations
 По заданным долям	By given quotas
 Вне списка	Not listed
+В списке	Listed
 Количество пропусков	Null count
 Принудительное включение	Enter
 Пошаговое включение	Forward
@@ -232,7 +237,7 @@ OPR (Усредненная точность прогноза)	OPR (Overall Prec
 Несмещенная дисперсия	Unbiased variance
 Метод вызван	Method was called
 Заданная точность	Required (decimal) precision
-Хи-квадрат	сhi-square
+Хи-квадрат	Chi-square
 Видимость	Visibility
 Подмодель	Supernode
 Настроить область видимости	Configure the area of visibility
@@ -401,6 +406,7 @@ P-значение	P-value
 Осуществлять перебор, перебирать	Iterate over
 Количество отсчетов	Lag count
 Транспонировать	Transpose
+Условия фильтрации	Filtering criteria
 Сложное условие	Complex criterion
 Метод скользящего окна	Windowing method
 Таблица замен	Replacement table
@@ -408,7 +414,7 @@ P-значение	P-value
 Доля	Quota
 Разгруппированные	Ungrouped
 Заголовок Content-Type	Content-Type caption
-диспетчер	Session Manager
+Диспетчер	Session Manager
 Установить/снять флажок	Select/Deselect a checkbox
 Доля событий	Event rate	Только в контексте конечных классов (Coarse Classes)
 Дубликаты и противоречия	Duplicates Detection	Это название компонента (узла)
@@ -434,29 +440,3 @@ P-значение	P-value
 Область видимости	scope	в контексте OpenID
 Единственный	Only	Only — функция скрипта
 Степени свободы	Degrees of freedom
-Ошибка при….	Error (when/while)+ing
-профиль политики	policy preset
-Элемент XSD-схемы	XSD schema element	(не item)
-Трасса	stack trace	https://en.wikipedia.org/wiki/Stack_trace
-принудительно остановлен	killed	н-р, процесс Python
-Некорректный	invalid
-Некорректный	bad
-Недопустимое	invalid
-Невозможно	failed to
-Неверный	invalid
-в пакетном режиме	in batch processing mode	(режим пакетной обработки)
-единица измерения	unit	(unit of measure)
-включительно	inclusive
-не включительно	non-inclusive
-условия фильтрации	filter criteria
-условие фильтрации	filter condition
-слияние	join
-Трасса вызовов	stack trace
-в заданной степени	raised to the specified (given) power
-константы "ПИ"	the constant pi
-заметки	annotations	функционал программы
-нумерованный список	ordered list
-ненумерованный список	unordered list
-ведомый пробел	trailing space
-ведущий пробел	leading space
-исполняемый файл	executable file
