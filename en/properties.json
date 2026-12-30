@@ -205,6 +205,11 @@
       "OrderedSample": "Source data ordered"
     }
   },
+  "components/datatovariables": {
+    "DataToVariablesEngine": {
+      "UseSuffixes": "Всегда добавлять суффиксы меткам"
+    }
+  },
   "components/datatoxml": {
     "DataToXMLEngine": {
       "Configurator": "Configure export",
@@ -309,12 +314,14 @@
   "components/groupdata": {
     "GroupDataEngine": {
       "DimValuesCached": "Cache group values",
-      "SortedResult": "Sort result data"
+      "SortedResult": "Sort result data",
+      "UseSuffixes": "Всегда добавлять суффиксы меткам"
     }
   },
   "components/joindata": {
     "JoinDataEngine": {
       "CaseSensitive": "Case-sensitive",
+      "CoalesceKeyFields": "Объединять ключевые поля",
       "IncludeJoinedKeyFields": "Add joined key fields",
       "JoinType": "Operation type"
     }
@@ -562,11 +569,14 @@
   },
   "exports/excelfile": {
     "ExportExcelFile": {
+      "AutoFilter": "Filter headers",
+      "AutoWidth": "Autodetect width",
       "DecimalCount": "Decimal places",
       "DivideThousands": "Separate thousands",
       "FileType": "Excel file type",
       "FloatFormat": "Real values format",
       "SheetName": "Sheet name",
+      "StringFormat": "String value format",
       "WebSetting": "Settings"
     },
     "ExportExcelWebSetting": {
@@ -575,9 +585,9 @@
   },
   "exports/kafka": {
     "KafkaExport": {
-      "BatchMessagesCount": "Count of batch messages while sending",
+      "BatchMessagesCount": "Batch size",
       "ClientID": "Client ID",
-      "FlushTimeout": "Timeout of batch sending termination",
+      "FlushTimeout": "Batch flush timeout",
       "Topic": "Topic"
     }
   },
@@ -602,8 +612,8 @@
   },
   "exports/textfile": {
     "ExportTextFile": {
-      "CaptionType": "Header Row",
-      "CodePage": "Codepage",
+      "CaptionType": "Строка заголовков",
+      "CodePage": "Code page",
       "DateFormat": "Date format",
       "DateSeparator": "Date separator",
       "DecimalSeparator": "Decimal separator",
@@ -671,7 +681,7 @@
   "imports/textfile": {
     "ImportTextFile": {
       "AutoDetectColumnsMode": "Autodetect columns",
-      "CodePage": "Codepage",
+      "CodePage": "Code page",
       "DateFormat": "Date format",
       "DateSeparator": "Date separator",
       "DecimalSeparator": "Decimal separator",
@@ -681,13 +691,14 @@
       "MaxThreadCount": "Maximum thread count",
       "MultipleDelimiters": "Treat consecutive delimiters as one",
       "ParallelProcessing": "Parallel processing",
+      "ReplaceInvalidUTF8Characters": "Исправлять ошибки UTF-8",
       "RowsToSkip": "Skip rows",
       "TextQualifier": "Text qualifier",
       "TimeSeparator": "Time separator",
       "ValueFalse": "False",
       "ValueNull": "Null",
       "ValueTrue": "True",
-      "VariantAsGeneralType": "Variable type"
+      "VariantAsGeneralType": "Variant type"
     }
   },
   "imports/xml": {
@@ -727,7 +738,7 @@
     },
     "DatabaseConfigurator": {
       "BusyTimeout": "Session wait timeout (s)",
-      "CharacterSet": "Codepage",
+      "CharacterSet": "Code page",
       "ConnectionTimeout": "Connection timeout (s)",
       "DatabasePath": "Connection string",
       "Direct": "Do not use DBMS client",
@@ -735,9 +746,11 @@
       "LoginPrompt": "Login prompt",
       "Password": "Password",
       "QuotedObjectNames": "Quote names",
+      "SecretName": "Имя используемого секрета",
       "SingleConnectionMode": "Single session work mode",
       "SystemTables": "Show system tables",
-      "UserName": "Username"
+      "UserName": "Username",
+      "UseSecretVault": "Authentication"
     },
     "DBSSLConfigurable": {
       "SSLConfigurator": "SSL settings"
@@ -758,6 +771,11 @@
       "KeyFilePath": "Path to secret key",
       "SSLCA": "CA certificate",
       "UseSystemTrustStore": "System certificate store"
+    }
+  },
+  "Libraries/bgdbrtl/UniDAC/IBUniDACDB": {
+    "IBUniDACDatabaseConfigurator": {
+      "Role": "Role"
     }
   },
   "Libraries/bgdbrtl/UniDAC/MsSQLOleDbUniDACDB": {
@@ -866,8 +884,8 @@
       "TeachGroupSize": "Training group size",
       "TestDataSetSize": "Test sample size",
       "TestGroupSize": "Test group size",
-      "TestPriority": "Test set priority",
-      "TestPriorityPosition": "Priority test set position"
+      "TestPriority": "Prioritize test set",
+      "TestPriorityPosition": "Position of prioritized test set"
     }
   },
   "Libraries/DataSampling/Sampling": {
@@ -881,6 +899,17 @@
   "Libraries/DBConnection/DBConnection": {
     "DBConnectionConfigurator": {
       "DatabaseConfigurator": "DB connection settings"
+    }
+  },
+  "Libraries/Email/Email": {
+    "EmailConfigurator": {
+      "ConnectionSecurity": "Безопасность соединения",
+      "From": "От кого",
+      "NoCheckCertificate": "Do not check server certificate",
+      "Pass": "Password",
+      "Port": "Порт сервера электронной почты",
+      "ServerAddr": "Сервер электронной почты (SMTP)",
+      "User": "Username"
     }
   },
   "Libraries/ExportXMLConfigurator/ExportXMLConfigurator": {
@@ -944,6 +973,23 @@
       "UseSASL": "Use SASL"
     }
   },
+  "Libraries/LLM/LLM": {
+    "LLMConnectionSettings": {
+      "ApiToken": "Токен доступа к LLM API",
+      "BaseUrl": "Базовый адрес провайдера LLM API",
+      "ContextWindowTokens": "Размер контекстного окна модели (общее количество токенов на вход + выход)",
+      "Enabled": "Указывает, доступно ли использование LLM в приложении",
+      "MaxTokens": "Максимальное количество токенов в ответе модели",
+      "Model": "Идентификатор используемой модели",
+      "NoCheckCertificate": "Do not check server certificate",
+      "Provider": "Используемый провайдер LLM",
+      "ReasoningEffort": "Уровень рассуждения",
+      "Scope": "OAuth scope GigaChat (используется только для lpkGigaChat)",
+      "SendRealData": "Разрешить передачу реальных данных в LLM",
+      "Temperature": "Степень вариативности ответа (температура)",
+      "TimeoutMS": "Тайм-аут запроса в миллисекундах"
+    }
+  },
   "Libraries/Log/LoggerConfigurator": {
     "CustomLoggerConfigurator": {
       "MinLogLevel": "Logging level"
@@ -979,6 +1025,7 @@
       "AuthEndpoint": "Authentication endpoint",
       "AutoGetToken": "Automatic reception of token",
       "ClaimsToVariables": "Claims extracted to variables",
+      "ClientAuthMethod": "Метод аутентификации клиента",
       "DefaultUserRole": "New user role",
       "FoldersClaim": "Claim of the list of shared folders",
       "NoCheckCertificate": "Do not check server certificate",
@@ -986,9 +1033,11 @@
       "OpenIDProviderName": "Login button caption",
       "OpenIDScope": "Scope",
       "OpenIDSecret": "Client secret",
+      "ReadOnlyFoldersClaim": "Клейм списка папок только для чтения",
       "RedirectURI": "Token receiver's URL",
       "ResponseMode": "Response format",
       "RolesClaim": "User role list claim",
+      "SecretsClaim": "Клейм списка общих секретов",
       "TokenEndpoint": "Token endpoint",
       "UpdateUserName": "Update full username",
       "UpdateUserRole": "Update user role",
@@ -1077,8 +1126,12 @@
   "Studio/DeductorServerSettings": {
     "DeductorServerSettings": {
       "AdminMultiSessionRestriction": "Restrict multisessions for admins",
+      "AllocatorRAMLimitMB": "Лимит памяти аллокатора (МБ)",
+      "AllocatorRAMLimitRatio": "Лимит памяти аллокатора (доля от RAM)",
       "AllowedImageURLs": "Allowed image load URLs for display in Markdown",
       "AllowedLinkURLs": "Allowed URLs for generating links in Markdown",
+      "AllowedOrigins": "Разрешенные значения заголовка Origin при подключении к WebSocket",
+      "AllowedOriginsFromCertificate": "Получать разрешенные значения заголовка Origin из сертификата",
       "AlwaysVerifyHTTPSCerts": "Always verify HTTPS certificates",
       "AlwaysVerifySSLCerts": "Always verify all certificates",
       "DeactivateUpstreamOnCompletion": "Deactivate node groups on completion",
@@ -1087,13 +1140,15 @@
       "FailedLoginTimeout": "Password entry timeout",
       "IdleDisconnectTimeout": "Session disconnection timeout",
       "IdleLockTimeout": "Session lock timeout",
+      "MaxBackupPointsPerPackage": "Максимальное количество точек восстановления (на пакет)",
       "MaxSchedulerHistoryDays": "Store scheduler history (days)",
+      "MountUserHomeDirs": "Личные папки для каждого пользователя",
       "PackagePoolSize": "Package pool size",
       "PreferOpenSSLOverSChannelForHTTPS": "OpenSSL has higher priority than SChannel for HTTPS",
       "ProhibitReconnectChangeIP": "Reconnect only with current IP",
       "PublishedPackagesUpdatePeriod": "Web services change check period",
-      "RAMLimitKB": "Memory limit (KB)",
-      "RAMLimitRatio": "Memory usage ratio",
+      "RAMLimitKB": "Лимит памяти ОС (КБ)",
+      "RAMLimitRatio": "Лимит памяти ОС (доля от RAM)",
       "ReconnectRequiresAuth": "Request authentication on reconnect",
       "SessionBackupDirectory": "Directory containing session backups",
       "SessionKeepAlive": "Session lifetime after disconnect",
@@ -1128,6 +1183,11 @@
   "Warehouse2/DWConnection": {
     "DWConnectionConfigurator": {
       "SchemaName": "Schema name in database"
+    }
+  },
+  "Warehouse2/DWExport": {
+    "DWExport": {
+      "MaxParamSets": "Count of rows in a batch"
     }
   },
   "Warehouse2/DWImportTree": {

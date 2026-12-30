@@ -141,16 +141,6 @@
     }
   },
   "Common/XML/XML": {
-    "XMLNodeType": {
-      "$Caption": "XML Node Types",
-      "Document": "Document",
-      "Element": "Element",
-      "Attribute": "Attribute",
-      "Text": "Text",
-      "CData": "CDATA",
-      "ProcessingInstruction": "Xml parser instruction",
-      "Comment": "Comment"
-    },
     "XMLStrTransformResult": {
       "$Caption": "Xml String to BG Types and Vice Versa Transformation Result",
       "Ok": "Transformed without errors",
@@ -290,7 +280,7 @@
       "WoE": "Weight of evidence",
       "IV": "Information value",
       "Rate": "Class rate",
-      "UpperBoundIsOpen": "Upper bin bound open",
+      "UpperBoundIsOpen": "Include bin upper bounds",
       "PreQuantingApplied": "Prequantization"
     },
     "CoarseClassChartType": {
@@ -336,7 +326,7 @@
       "ClassNumber": "Class number",
       "UniqueValue": "Unique value",
       "UpperBound": "Upper bound",
-      "UpperBoundIsOpen": "Upper bound open"
+      "UpperBoundIsOpen": "Include bin upper bounds"
     }
   },
   "components/coluniondata": {
@@ -362,10 +352,10 @@
     "CorrType": {
       "$Caption": "Correlation Coefficient Type",
       "Pirson": "Pearson",
-      "CorrFuncExtr": "Correction function extremum",
+      "CorrFuncExtr": "Cross-correlation function extremum",
       "TauBKendall": "Kendall's Tau-b",
       "Spearman": "Spearman",
-      "CorrFuncLag": "Correction function lag"
+      "CorrFuncLag": "Cross-correlation function lag"
     }
   },
   "components/crosstab": {
@@ -509,7 +499,8 @@
       "LeftJoin": "Left join",
       "RightJoin": "Right join",
       "FullJoin": "Full join",
-      "Difference": "Difference"
+      "Difference": "Difference",
+      "XorJoin": "Симметрическая разность"
     }
   },
   "components/jointree": {
@@ -837,6 +828,11 @@
       "LastRow": "Last row",
       "RowsCount": "Row count"
     },
+    "ExcelStringFormat": {
+      "$Caption": "String Value Format",
+      "General": "General",
+      "Text": "Text"
+    },
     "ExcelUpdateFileMode": {
       "$Caption": "Update Excel File",
       "ForceCreateFile": "Replace an existing file",
@@ -929,7 +925,8 @@
       "_1Cv8_0": "1C:Enterprise 8.0",
       "_1Cv8_1": "1C:Enterprise 8.1",
       "_1Cv8_2": "1C:Enterprise 8.2",
-      "_1Cv8_3": "1C:Enterprise 8.3"
+      "_1Cv8_3": "1C:Enterprise 8.3",
+      "_1Cv8_5": "1С:Предприятие 8.5"
     }
   },
   "Libraries/bgdbrtl/ClickHouse/ClickHouseDB": {
@@ -951,8 +948,6 @@
       "Other": "Unknown",
       "Oracle": "Oracle",
       "MSSQL": "MS SQL",
-      "Sybase": "Sybase",
-      "DB2": "DB2",
       "Interbase": "InterBase",
       "Firebird": "Firebird",
       "MySQL": "MySQL",
@@ -1176,7 +1171,8 @@
     "GridExportFormat": {
       "$Caption": "Tabular Data Export Format",
       "Excel": "XLSX",
-      "HTML": "HTML"
+      "HTML": "HTML",
+      "Text": "TXT"
     },
     "HAlignment": {
       "$Caption": "Horizontal Alignment",
@@ -1314,12 +1310,12 @@
     "KFoldsSamplingMethod": {
       "$Caption": "Validation Partition Method",
       "Random": "Random",
-      "Sequence": "Sequence"
+      "Sequence": "Sequential"
     },
     "LearnPartitionMethod": {
       "$Caption": "Method of Training\/Test Component Partitioning with Training",
       "Random": "Random",
-      "Sequence": "Sequence",
+      "Sequence": "Sequential",
       "ByColumn": "By column"
     },
     "LearnPartitionType": {
@@ -1349,8 +1345,8 @@
     "TestPriorityPosition": {
       "$Caption": "Test Set Priority",
       "Default": "Defined by algorithm",
-      "Begin": "Start of set",
-      "End": "End of set"
+      "Begin": "Beginning of dataset",
+      "End": "End of dataset"
     }
   },
   "Libraries/DataSampling/Sampling": {
@@ -1359,7 +1355,7 @@
       "Random": "Random",
       "RandomUniform": "Random uniform",
       "Stratified": "Stratified",
-      "Sequence": "Sequence",
+      "Sequence": "Sequential",
       "Biased": "Biased sampling"
     },
     "SamplingPlace": {
@@ -1371,6 +1367,14 @@
       "$Caption": "Sampling Type",
       "Absolute": "Absolute",
       "Relative": "Relative"
+    }
+  },
+  "Libraries/Email/Email": {
+    "EmailConnectionSecurity": {
+      "$Caption": "Безопасность соединения",
+      "Simple": "Simple connection",
+      "SSL": "SSL\/TLS",
+      "StartTLS": "STARTTLS"
     }
   },
   "Libraries/FileConnection/ImportFileModelComponentEngine": {
@@ -1439,6 +1443,30 @@
       "Viewer": "View reports"
     }
   },
+  "Libraries/LLM/LLM": {
+    "LLMProviderKind": {
+      "$Caption": "Тип API",
+      "OpenAICompatible": "OpenAI-совместимый",
+      "Anthropic": "Anthropic Claude API",
+      "GigaChat": "GigaChat (Sber)"
+    },
+    "LLMReasoningEffort": {
+      "$Caption": "Уровень рассуждений",
+      "Default": "Не задаётся (по умолчанию)",
+      "None": "Отключено",
+      "Minimal": "Minimum",
+      "Low": "Низкий",
+      "Medium": "Средний",
+      "High": "Высокий",
+      "Max": "Максимальный"
+    },
+    "LLMScope": {
+      "$Caption": "GigaChat OAuth scope",
+      "Pers": "Физическое лицо (PERS)",
+      "B2B": "ИП\/юрлицо, платные пакеты (B2B)",
+      "Corp": "ИП\/юрлицо, pay-as-you-go (CORP)"
+    }
+  },
   "Libraries/Log/LoggerConfigurator": {
     "LogLevel": {
       "$Caption": "Logging Level",
@@ -1493,8 +1521,8 @@
   },
   "Libraries/Normalization/NormalizerSettings": {
     "ControlRangeType": {
-      "$Caption": "Control Type of Normalized Values Range",
-      "None": "No",
+      "$Caption": "Type of Normalized Value Range Control",
+      "None": "None",
       "Error": "Error",
       "Winsorizing": "Winsorization"
     },
@@ -1516,7 +1544,7 @@
     },
     "NormSettingsType": {
       "$Caption": "Normalization Type",
-      "None": "No",
+      "None": "None",
       "ScalingMinMax": "Scaling [min; max]",
       "Scaling11": "Scaling [-1; 1]",
       "Scaling01": "Scaling [0; 1]",
@@ -1535,12 +1563,6 @@
       "Mult": "Multiplication",
       "Index": "Unique value index"
     },
-    "RemovableType": {
-      "$Caption": "Field Delete Feature",
-      "Removable": "Removable",
-      "Irremovable": "Irremovable",
-      "StrictIrremovable": "Fixed irremovable"
-    },
     "SpecInterFactor": {
       "$Caption": "Special Interaction Factor",
       "Any": "ANY",
@@ -1553,6 +1575,11 @@
     }
   },
   "Libraries/OpenID/OpenID": {
+    "ClientAuthMethod": {
+      "$Caption": "Метод аутентификации клиента",
+      "Post": "POST",
+      "Basic": "Basic"
+    },
     "OpenIDPermission": {
       "$Caption": "User Roles and Rights",
       "Designer": "Workflow design",
@@ -1562,7 +1589,8 @@
       "AllowPublish": "Allow packages publishing",
       "SchedulerFullAccess": "Access to all scheduler jobs",
       "AllowPasswordSave": "Allow saving DB password",
-      "RunMode": "Batch processing"
+      "RunMode": "Batch processing",
+      "AllowPersonalSecrets": "Разрешить использование личных секретов"
     },
     "OpenIDResponseMode": {
       "$Caption": "Response Format",
@@ -1574,30 +1602,6 @@
       "None": "None",
       "Designer": "Workflow design",
       "Viewer": "View reports"
-    }
-  },
-  "Libraries/Optimization/Optimization": {
-    "ConstraintType": {
-      "$Caption": "Constraint Type of Optimized Parameters",
-      "None": "None",
-      "Simple": "Simple",
-      "Range": "Range",
-      "Linear": "Linear",
-      "NonLinear": "Nonlinear"
-    },
-    "OptimizationMethod": {
-      "$Caption": "Optimization Method",
-      "Exhaustive": "Exhaustive search",
-      "GoldenSection": "Golden section search",
-      "HillClimbing": "Hill climbing search",
-      "None": "No optimization"
-    },
-    "TargetFunctionReturnType": {
-      "$Caption": "Target Function Return Value Type",
-      "Float": "Real number",
-      "Integer": "Integer",
-      "FloatVector": "Real vector",
-      "IntegerVector": "Integer vector"
     }
   },
   "Libraries/Regression/RegressionTypes": {
@@ -1688,6 +1692,29 @@
       "Strong": "Strong",
       "Complete": "Complete",
       "Custom": "Custom"
+    }
+  },
+  "Studio/Scheduler": {
+    "EmailVarName": {
+      "$Caption": "Email variables",
+      "JobCaption": "jobcaption",
+      "Package": "package",
+      "SessionID": "sessionid",
+      "Status": "status",
+      "Error": "error",
+      "Trigger": "trigger",
+      "Start": "start",
+      "Finish": "finish",
+      "ExecutionTime": "executiontime",
+      "Owner": "owner",
+      "StartedBy": "startedby"
+    },
+    "SchedulerJobTrigger": {
+      "$Caption": "Триггер задачи планировщика",
+      "Schedule": "Schedule",
+      "FinishJob": "Finish Job",
+      "ServerStartup": "Start Server",
+      "ForceStart": "Принудительный старт"
     }
   },
   "Viewers/Browse/BrowseViewSearch": {
@@ -1928,11 +1955,11 @@
     "CubeSubFunctionType": {
       "$Caption": "Display Mode",
       "Value": "Value",
-      "PercentByRow": "% of row",
-      "PercentByCol": "% of column",
-      "PercentByRowParent": "% of parent row",
-      "PercentByColParent": "% of parent column",
-      "PercentByGrandTotal": "% of grand total"
+      "PercentByRow": "Percentage of row",
+      "PercentByCol": "Percentage of column",
+      "PercentByRowParent": "Percentage of parent row",
+      "PercentByColParent": "Percentage of parent column",
+      "PercentByGrandTotal": "Percentage of grand total"
     }
   },
   "Viewers/DataQuality/QualityViewHistogram": {
@@ -2050,13 +2077,13 @@
     "QualityViewSheet": {
       "$Caption": "Page of Data Quality Visualizer",
       "Overview": "Summary",
-      "DiscreteStats": "Detailing of discrete",
-      "ContinueStats": "Detailing of continuous"
+      "DiscreteStats": "Drill through discrete",
+      "ContinueStats": "Drill through continuous"
     }
   },
   "Viewers/Detailing/Detailing": {
     "DetailingType": {
-      "$Caption": "Detailing Type",
+      "$Caption": "Drill-Through Type",
       "Browse": "Table",
       "Form": "Form",
       "Statistics": "Statistics"
@@ -2158,6 +2185,15 @@
       "Upper": "Upper quartile"
     }
   },
+  "Viewers/Variables/VariablesViewTypes": {
+    "VariablesViewColumn": {
+      "$Caption": "Тип колонки в таблице переменных",
+      "Name": "Name",
+      "DisplayName": "Метка",
+      "Value": "Value",
+      "Description": "Description"
+    }
+  },
   "Warehouse2/MDConsts": {
     "DWExtractExtendedFilterType": {
       "$Caption": "Extended Filter Type",
@@ -2220,14 +2256,14 @@
       "$Caption": "Types of Metadata Warehouse",
       "Item": "Item",
       "ComDimList": "Dimensions",
-      "ProcList": "Processes",
+      "ProcList": "Таблицы фактов",
       "AttrList": "Attributes",
       "DimList": "Dimensions",
       "FactList": "Facts",
       "DimAttrList": "Attributes",
       "HierList": "Dimensions",
       "LevelList": "Levels",
-      "CubeList": "Cubes"
+      "CubeList": "Представления"
     }
   }
 }

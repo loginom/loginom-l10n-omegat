@@ -29,6 +29,9 @@
     "lblExpirationDate": {
       "text": "License expiration date: "
     },
+    "lblOSVersion": {
+      "text": "Версия ОС: "
+    },
     "lblPlatformEdition": {
       "text": "Edition: "
     },
@@ -57,6 +60,28 @@
     },
     "rbList": {
       "boxLabel": "Allowed only"
+    }
+  },
+  "admin/EmailAuthTestForm": {
+    "frmEmailAuthTestForm": {
+      "title": "Тестирование аутентификации на SMTP сервере"
+    },
+    "txtResult": {
+      "fieldLabel": " "
+    }
+  },
+  "admin/EmailSendTestForm": {
+    "btnSendTestEmail": {
+      "text": "Отправить тестовое письмо"
+    },
+    "frmEmailAuthTestForm": {
+      "title": "Тестовая отправка письма"
+    },
+    "lblMailTo": {
+      "text": "Кому"
+    },
+    "txtResult": {
+      "fieldLabel": "Результат отправки письма:"
     }
   },
   "admin/LDAPTestForm": {
@@ -89,8 +114,14 @@
     "txtPayload": {
       "fieldLabel": "Content"
     },
+    "txtROFolders": {
+      "fieldLabel": "Папки только для чтения"
+    },
     "txtRoles": {
       "fieldLabel": "List of roles"
+    },
+    "txtSecrets": {
+      "fieldLabel": "Общие секреты"
     },
     "txtToken": {
       "fieldLabel": "Token"
@@ -229,6 +260,9 @@
     "colDirPath": {
       "text": "Path"
     },
+    "colReadOnly": {
+      "text": "Read-only"
+    },
     "colUserDisplayName": {
       "text": "Full Name"
     },
@@ -248,6 +282,18 @@
     },
     "btnCancel": {
       "text": "Cancel"
+    },
+    "colAccessNone": {
+      "text": "Нет доступа"
+    },
+    "colAccessReadOnly": {
+      "text": "Чтение"
+    },
+    "colAccessReadWrite": {
+      "text": "Complete"
+    },
+    "colAccessRights": {
+      "text": "Доступ"
     },
     "colDisplayName": {
       "text": "Full Name"
@@ -322,6 +368,9 @@
     "chkAllowPasswordSave": {
       "boxLabel": "Allow saving DB password"
     },
+    "chkAllowPersonalSecrets": {
+      "boxLabel": "Разрешить использование личных секретов"
+    },
     "chkAllowPublish": {
       "boxLabel": "Allow publishing packages"
     },
@@ -330,6 +379,9 @@
     },
     "chkDesigner": {
       "boxLabel": "Workflow design"
+    },
+    "chkDisableChangePassword": {
+      "boxLabel": "Запретить смену пароля пользователем"
     },
     "chkGlobalFileStorage": {
       "boxLabel": "File storage full access"
@@ -505,10 +557,20 @@
     "btnCancel": {
       "text": "Cancel"
     },
+    "cbxSecretNames": {
+      "emptyText": "Выберите из списка",
+      "fieldLabel": "Имя секрета"
+    },
     "edtDatabasePath": {
       "fieldLabel": "Connection string"
     },
+    "edtDatabasePathSecret": {
+      "fieldLabel": "Строка подключения"
+    },
     "edtDatabaseTag": {
+      "fieldLabel": "Connection"
+    },
+    "edtDatabaseTagSecret": {
       "fieldLabel": "Connection"
     },
     "edtLogin": {
@@ -520,6 +582,12 @@
     },
     "frmDatabaseLogin": {
       "title": "Connection to DB"
+    },
+    "tabLogin": {
+      "title": "Логин\/Пароль"
+    },
+    "tabSecrets": {
+      "title": "Секрет из хранилища"
     }
   },
   "app/FindNodeForm": {
@@ -556,7 +624,6 @@
       "tooltip": "Add..."
     },
     "btnDelete": {
-      "text": "Delete",
       "tooltip": "Delete..."
     },
     "btnEdit": {
@@ -568,6 +635,12 @@
     },
     "btnMedium": {
       "tooltip": "Large tiles"
+    },
+    "btnMoveDown": {
+      "tooltip": "Переместить вниз"
+    },
+    "btnMoveUp": {
+      "tooltip": "Переместить вверх"
     },
     "btnSetup": {
       "text": "Set up",
@@ -708,6 +781,9 @@
     "btnSetNodeActive": {
       "tooltip": "Run\/deactivate node"
     },
+    "btnSetUnitAsDefault": {
+      "tooltip": "Открывать по умолчанию"
+    },
     "btnShow": {
       "tooltip": "Open"
     },
@@ -758,7 +834,7 @@
     "btnCopy": {
       "tooltip": "Copy"
     },
-    "btnCursor": {
+    "btnCursorMode": {
       "tooltip": "Object selection mode"
     },
     "btnCut": {
@@ -773,11 +849,11 @@
     "btnExecutionOrder": {
       "tooltip": "Customize execution order"
     },
-    "btnHand": {
-      "tooltip": "Workflow navigation mode"
-    },
     "btnLayout": {
       "tooltip": "Auto node alignment"
+    },
+    "btnLeaveSubmodel": {
+      "tooltip": "Move out"
     },
     "btnOrderNodes": {
       "tooltip": "Bring selected nodes to front"
@@ -915,6 +991,9 @@
     },
     "mniAnnotationDelete": {
       "text": "Delete"
+    },
+    "mniAnnotationEdit": {
+      "text": "Edit..."
     },
     "mniAnnotationPaste": {
       "text": "Paste"
@@ -1233,11 +1312,17 @@
     "cbxPackage": {
       "fieldLabel": "Package"
     },
+    "cbxTimeZone": {
+      "fieldLabel": "Временная зона"
+    },
     "chbPublishMcpServer": {
       "boxLabel": "Publish the MCP server"
     },
     "chbRefreshOnSave": {
       "boxLabel": "Update publication on package saving"
+    },
+    "chbSupportMcpTasks": {
+      "boxLabel": "Поддерживать MCP Tasks"
     },
     "frmPublishedPackagesAddForm": {
       "title": "Add web service"
@@ -1433,6 +1518,9 @@
       "text": "Select from Package",
       "tooltip": "Select from package..."
     },
+    "btnSendTestEmail": {
+      "text": "Отправить тестовое письмо"
+    },
     "btnViewOpenIDVariables": {
       "text": "OpenID",
       "tooltip": "View OpenID variables..."
@@ -1496,6 +1584,9 @@
     "colDeleteVariable.0": {
       "tooltip": "Delete"
     },
+    "colEmailVars": {
+      "text": "Имя переменной"
+    },
     "colName": {
       "text": "Name"
     },
@@ -1537,8 +1628,20 @@
       "blankText": "Time range limit not specified",
       "fieldLabel": "from"
     },
+    "lblMailStatus": {
+      "text": "Status"
+    },
+    "lblMailTheme": {
+      "text": "Тема"
+    },
+    "lblMailTo": {
+      "text": "Кому"
+    },
     "pnlDaysOfMonth": {
       "title": "Days of the month"
+    },
+    "pnlEmail": {
+      "title": "Параметры отправки Email"
     },
     "pnlMainSetting": {
       "title": "Main"
@@ -1572,6 +1675,9 @@
     },
     "pnlWeek": {
       "title": "Days of the week"
+    },
+    "tagSendConditions": {
+      "emptyText": "Not selected"
     }
   },
   "app/scheduler/JobTokenVariablesEditor": {
@@ -1722,6 +1828,91 @@
     "colTreeName": {
       "menuText": "Name",
       "text": "Name"
+    }
+  },
+  "app/SecretEditor": {
+    "cbxActive": {
+      "fieldLabel": "Активный"
+    },
+    "cbxUseInScripts": {
+      "fieldLabel": "Использовать в скриптах"
+    },
+    "colDisplayName": {
+      "text": "Полное имя"
+    },
+    "colName": {
+      "text": "User"
+    },
+    "edtDescription": {
+      "fieldLabel": "Description"
+    },
+    "edtKey": {
+      "fieldLabel": "Логин\/Ключ"
+    },
+    "edtName": {
+      "fieldLabel": "Name"
+    },
+    "edtPasswordValue": {
+      "emptyText": "••••••••",
+      "fieldLabel": "Пароль\/Секретный ключ"
+    },
+    "grdUsers": {
+      "title": "Access Rights"
+    }
+  },
+  "app/SecretVaultForm": {
+    "btnAdd": {
+      "text": "Add",
+      "tooltip": "Добавить секрет..."
+    },
+    "btnClone": {
+      "text": "Clone",
+      "tooltip": "Clone"
+    },
+    "btnCopy": {
+      "text": "Копировать имя",
+      "tooltip": "Копировать имя"
+    },
+    "btnDelete": {
+      "text": "Delete",
+      "tooltip": "Delete"
+    },
+    "btnEdit": {
+      "text": "Edit",
+      "tooltip": "Edit..."
+    },
+    "btnExportSecrets": {
+      "text": "Выгрузить список",
+      "tooltip": "Выгрузить имена общих секретов в файл. Значения секретов в файл не сохраняются"
+    },
+    "btnImportSecrets": {
+      "text": "Загрузить список",
+      "tooltip": "Загрузить список общих секретов из файла"
+    },
+    "btnRefresh": {
+      "text": "Refresh list",
+      "tooltip": "Refresh list"
+    },
+    "colAccess": {
+      "text": "Доступ"
+    },
+    "colActive": {
+      "text": "Status"
+    },
+    "colDescription": {
+      "text": "Description"
+    },
+    "colKey": {
+      "text": "Логин\/Ключ"
+    },
+    "colName": {
+      "text": "Name"
+    },
+    "colUseInScripts": {
+      "text": "Скрипты"
+    },
+    "edtFilter": {
+      "emptyText": "Filter"
     }
   },
   "app/SelectBaseVendorForm": {
@@ -2010,7 +2201,7 @@
       "tooltip": "Insert relative name into expression"
     },
     "btnInsertInExpr": {
-      "tooltip": "Insert to expression text"
+      "tooltip": "Insert into expression text"
     },
     "btnLess": {
       "text": "<",
@@ -2096,6 +2287,9 @@
     },
     "lblFuncs": {
       "text": "Functions list"
+    },
+    "pnlChat": {
+      "title": "LLM Чат"
     }
   },
   "components/calcdata/CalcPreviewForm": {
@@ -2172,7 +2366,7 @@
       "tooltip": "Insert relative name into expression"
     },
     "btnInsertVariableInExpr": {
-      "tooltip": "Insert to expression text"
+      "tooltip": "Insert into expression text"
     },
     "btnNodes": {
       "text": "Nodes"
@@ -2940,38 +3134,6 @@
       "title": "Preview"
     }
   },
-  "components/filterdata/ValueListEditor": {
-    "btnAdd": {
-      "tooltip": "Add..."
-    },
-    "btnCheckAll": {
-      "tooltip": "Check all"
-    },
-    "btnCopy": {
-      "tooltip": "Copy selected"
-    },
-    "btnEdit": {
-      "tooltip": "Edit..."
-    },
-    "btnGetValueList": {
-      "tooltip": "Get list"
-    },
-    "btnPaste": {
-      "tooltip": "Add to selected"
-    },
-    "btnReverseCheck": {
-      "tooltip": "Invert selection"
-    },
-    "btnUncheckAll": {
-      "tooltip": "Uncheck all"
-    },
-    "colValue": {
-      "text": "Value"
-    },
-    "txtFilterValue": {
-      "emptyText": "Filter"
-    }
-  },
   "components/forecast/ForecastWizard": {
     "cntARIMAXSettings": {
       "title": "ARIMAX Model Structure"
@@ -3003,6 +3165,9 @@
     },
     "frmJavaScriptCode": {
       "title": "JavaScript"
+    },
+    "pnlChat": {
+      "title": "LLM Чат"
     }
   },
   "components/javascript/JavaScriptOutputPreviewForm": {
@@ -3158,6 +3323,9 @@
     },
     "pedWaitTimeout.valueConfig": {
       "emptyText": "∞"
+    },
+    "pnlChat": {
+      "title": "LLM Чат"
     }
   },
   "components/python/PythonOutputPreviewForm": {
@@ -3510,6 +3678,9 @@
     "pedTimeout.valueConfig": {
       "emptyText": "∞"
     },
+    "pnlChat": {
+      "title": "LLM Чат"
+    },
     "tabFields": {
       "title": "Input Set Fields"
     },
@@ -3655,7 +3826,7 @@
       "text": "Header"
     },
     "frmCustomHeaders": {
-      "title": "Custom User Headers"
+      "title": "Customize Headers"
     },
     "mniDelete": {
       "text": "Delete"
@@ -3719,6 +3890,143 @@
     },
     "mniSelectHead": {
       "text": "Select replacement source"
+    }
+  },
+  "connections/dwh/DWChooseDimension": {
+    "btnCancel": {
+      "text": "Cancel"
+    },
+    "btnChoose": {
+      "text": "Select"
+    },
+    "colDescription": {
+      "text": "Description"
+    },
+    "colDisplayName": {
+      "text": "Метка"
+    },
+    "colName": {
+      "text": "Name"
+    },
+    "frmDWChooseDimension": {
+      "title": "Выбор измерения"
+    },
+    "txtFilter": {
+      "emptyText": "Filter"
+    }
+  },
+  "connections/dwh/DWMetaDataEditor": {
+    "btnAdd": {
+      "text": "Add",
+      "tooltip": "Add..."
+    },
+    "btnApply": {
+      "text": "Done"
+    },
+    "btnClose": {
+      "tooltip": "Close"
+    },
+    "btnCollapse": {
+      "tooltip": "Collapse tree"
+    },
+    "btnDelete": {
+      "tooltip": "Delete..."
+    },
+    "btnDropTable": {
+      "tooltip": "Удалить таблицу..."
+    },
+    "btnEmptyTable": {
+      "tooltip": "Очистить..."
+    },
+    "btnExpand": {
+      "tooltip": "Expand tree"
+    },
+    "btnMoveDown": {
+      "tooltip": "Переместить вниз"
+    },
+    "btnMoveUp": {
+      "tooltip": "Переместить вверх"
+    },
+    "cbxDataKind": {
+      "fieldLabel": "Вид данных"
+    },
+    "cbxDataType": {
+      "fieldLabel": "Тип данных"
+    },
+    "cbxUsageType": {
+      "fieldLabel": "Назначение"
+    },
+    "chbCompositeNames": {
+      "fieldLabel": "Composite field names"
+    },
+    "chbCreateIndex": {
+      "fieldLabel": "Создать индекс"
+    },
+    "chbVisible": {
+      "fieldLabel": "Видимый"
+    },
+    "colName": {
+      "text": "Name"
+    },
+    "colObject": {
+      "text": "Object"
+    },
+    "edtCubeDataAreaName": {
+      "fieldLabel": "Область для данных Представлений"
+    },
+    "edtDataAreaName": {
+      "fieldLabel": "Область для данных"
+    },
+    "edtDataSize": {
+      "fieldLabel": "Размер поля"
+    },
+    "edtDescription": {
+      "fieldLabel": "Description"
+    },
+    "edtDimDataAreaName": {
+      "fieldLabel": "Область для данных Измерений"
+    },
+    "edtDimIndexAreaName": {
+      "fieldLabel": "Область для индексов Измерений"
+    },
+    "edtDisplayName": {
+      "fieldLabel": "Метка"
+    },
+    "edtIndexAreaName": {
+      "fieldLabel": "Область для индексов"
+    },
+    "edtMaxCycles": {
+      "fieldLabel": "Количество циклов"
+    },
+    "edtMDDescription": {
+      "fieldLabel": "Description"
+    },
+    "edtMDName": {
+      "fieldLabel": "Name"
+    },
+    "edtName": {
+      "fieldLabel": "Name"
+    },
+    "edtPrefix": {
+      "fieldLabel": "Префикс"
+    },
+    "edtProcDataAreaName": {
+      "fieldLabel": "Область для данных Таблиц фактов"
+    },
+    "edtProcIndexAreaName": {
+      "fieldLabel": "Область для индексов Таблиц фактов"
+    },
+    "edtReference": {
+      "fieldLabel": "Dimension"
+    },
+    "edtVersion": {
+      "fieldLabel": "Version"
+    },
+    "pnlEditor": {
+      "title": "Редактор структуры"
+    },
+    "txtFilter": {
+      "emptyText": "Filter"
     }
   },
   "connections/kafka/KafkaConnectionParams": {
@@ -4241,7 +4549,7 @@
       "title": "Column View"
     },
     "edtCodePage.valueConfig": {
-      "regexText": "Invalid codepage"
+      "regexText": "Invalid code page"
     },
     "frmExportFromFile": {
       "title": "Export Parameters"
@@ -4270,6 +4578,32 @@
     },
     "edtConnection": {
       "fieldLabel": "Connection"
+    }
+  },
+  "ext/adjustablevaluegrid/AdjustableValueGrid": {
+    "btnCheckAll": {
+      "tooltip": "Check all"
+    },
+    "btnCopy": {
+      "tooltip": "Copy selected"
+    },
+    "btnGetValues": {
+      "text": "Get list"
+    },
+    "btnGetValuesAbort": {
+      "text": "Cancel"
+    },
+    "btnInvertCheck": {
+      "tooltip": "Invert selection"
+    },
+    "btnPaste": {
+      "tooltip": "Add to selected"
+    },
+    "btnUncheckAll": {
+      "tooltip": "Uncheck all"
+    },
+    "lblSummary": {
+      "html": "Выбрано: <span>0<\/span> из <span>0<\/span>"
     }
   },
   "ext/colorfield/selector": {
@@ -4364,6 +4698,44 @@
       "title": "Folders"
     }
   },
+  "filestorage/FileSearchForm": {
+    "btnApply": {
+      "text": "Find"
+    },
+    "btnCancel": {
+      "text": "Cancel"
+    },
+    "cbxModifyDate": {
+      "fieldLabel": "Дата изменения"
+    },
+    "cbxSearchQuery": {
+      "emptyText": "Поиск"
+    },
+    "cbxSearchType": {
+      "fieldLabel": "Search"
+    },
+    "chkCaseSensitive": {
+      "boxLabel": " ",
+      "fieldLabel": "Case-sensitive"
+    },
+    "chkRecursionOff": {
+      "boxLabel": " ",
+      "fieldLabel": "Искать в текущем каталоге"
+    },
+    "chkWholeWords": {
+      "boxLabel": " ",
+      "fieldLabel": "Искать имя целиком"
+    },
+    "edtEndTime": {
+      "fieldLabel": "Конец изменения"
+    },
+    "edtStartTime": {
+      "fieldLabel": "Начало изменения"
+    },
+    "frmFileSearch": {
+      "title": "Расширенный поиск"
+    }
+  },
   "filestorage/FileStorageForm": {
     "btnAddSchedulerJob": {
       "text": "Add Job to Scheduler...",
@@ -4374,7 +4746,6 @@
       "tooltip": "Add to favorite"
     },
     "btnCopy": {
-      "text": "Copy",
       "tooltip": "Copy"
     },
     "btnCopyFullPath": {
@@ -4390,11 +4761,9 @@
       "tooltip": "New Package..."
     },
     "btnCut": {
-      "text": "Cut",
       "tooltip": "Cut"
     },
     "btnDelete": {
-      "text": "Delete",
       "tooltip": "Delete..."
     },
     "btnDownload": {
@@ -4405,8 +4774,10 @@
       "text": "Extract",
       "tooltip": "Extract"
     },
+    "btnFind": {
+      "tooltip": "Расширенный поиск"
+    },
     "btnPaste": {
-      "text": "Paste",
       "tooltip": "Paste"
     },
     "btnPublish": {
@@ -4427,6 +4798,9 @@
     "btnUpload": {
       "text": "Upload",
       "tooltip": "Upload..."
+    },
+    "cbxSearchQuery": {
+      "emptyText": "Поиск"
     },
     "colDelete": {
       "menuText": "Delete",
@@ -4667,6 +5041,9 @@
     },
     "pedTimeout.valueConfig": {
       "emptyText": "∞"
+    },
+    "pnlChat": {
+      "title": "LLM Чат"
     },
     "rbSQL": {
       "boxLabel": "SQL Query"
@@ -4931,7 +5308,7 @@
       "fieldLabel": "File storage"
     },
     "edtCodePage.valueConfig": {
-      "regexText": "Invalid codepage"
+      "regexText": "Invalid code page"
     },
     "edtFileName": {
       "propDisplayName": "File name \/ URL"
@@ -4991,6 +5368,24 @@
     },
     "mniSelectHead": {
       "text": "Select replacement source"
+    }
+  },
+  "llmchat/LLMChatForm": {
+    "btnClear": {
+      "text": "Очистить чат",
+      "tooltip": "Очистить историю чата..."
+    },
+    "btnSend": {
+      "tooltip": "Отправить"
+    },
+    "btnStop": {
+      "tooltip": "Stop"
+    },
+    "chkSampleData": {
+      "boxLabel": "Передавать реальные данные"
+    },
+    "edtInput": {
+      "emptyText": "Введите сообщение"
     }
   },
   "login/ChangePasswordForm": {
@@ -5057,7 +5452,6 @@
       "tooltip": "Bold"
     },
     "btnCode": {
-      "text": "Single-Line",
       "tooltip": "Single-line code"
     },
     "btnH1": {
@@ -5076,7 +5470,6 @@
       "tooltip": "Italic"
     },
     "btnLine": {
-      "text": "Separator",
       "tooltip": "Separator"
     },
     "btnLink": {
@@ -5086,7 +5479,6 @@
       "tooltip": "Unordered list"
     },
     "btnManyCode": {
-      "text": "Multi-Line",
       "tooltip": "Multi-line code"
     },
     "btnNumList": {
@@ -5103,6 +5495,14 @@
     },
     "btnTaskList": {
       "tooltip": "Checkboxes"
+    },
+    "mniImage": {
+      "text": "Image",
+      "tooltip": "Image"
+    },
+    "mniImageSize": {
+      "text": "Изображение с заданными размерами",
+      "tooltip": "Изображение с заданными размерами (ширина и\/или высота)"
     },
     "pnlEdit": {
       "title": "Editor"
@@ -5272,8 +5672,8 @@
       "tooltip": "Data types"
     },
     "btnDataGridDetail": {
-      "text": "Detailing",
-      "tooltip": "Detailing"
+      "text": "Drill-through",
+      "tooltip": "Drill-through"
     },
     "btnDataGridFilter": {
       "text": "Filter...",
@@ -5374,6 +5774,12 @@
     },
     "mniShowNameInDetail": {
       "tooltip": "Show field names"
+    },
+    "pnlDetailRecord": {
+      "title": "Строка таблицы"
+    },
+    "pnlDetailValue": {
+      "title": "Значение ячейки"
     }
   },
   "viewers/chart/AxisEditor": {
@@ -5603,10 +6009,10 @@
       "tooltip": "Comparison of the selected clusters by field"
     },
     "btnDetailing": {
-      "tooltip": "Detailing"
+      "tooltip": "Drill-through"
     },
     "btnDetailingType": {
-      "tooltip": "Detailing type"
+      "tooltip": "Drill-through type"
     },
     "btnFilter": {
       "text": "Filter",
@@ -5889,23 +6295,6 @@
       "title": "Available Measures"
     }
   },
-  "viewers/cube/ChartRestrictionsPanel": {
-    "btnApply": {
-      "text": "OK"
-    },
-    "btnCancel": {
-      "text": "Cancel"
-    },
-    "cntMaxCount": {
-      "title": "Maximum Count"
-    },
-    "edtDotsCount": {
-      "fieldLabel": "Points"
-    },
-    "edtSeriesCount": {
-      "fieldLabel": "Series"
-    }
-  },
   "viewers/cube/CubeChartPanel": {
     "btnCase": {
       "text": "Select measures...",
@@ -5926,9 +6315,6 @@
     },
     "btnMove": {
       "tooltip": "Move chart"
-    },
-    "btnRestrictions": {
-      "tooltip": "Restrictions..."
     },
     "btnSeriesPosition": {
       "tooltip": "Series position"
@@ -6058,10 +6444,10 @@
       "tooltip": "Column width adjustment"
     },
     "btnDetailing": {
-      "tooltip": "Detailing"
+      "tooltip": "Drill-through"
     },
     "btnDetailingType": {
-      "tooltip": "Detailing type"
+      "tooltip": "Drill-through type"
     },
     "btnExpand": {
       "tooltip": "Expand"
@@ -6238,7 +6624,7 @@
       "text": "Histogram"
     },
     "btnShowPreview": {
-      "tooltip": "Detailing"
+      "tooltip": "Drill-through"
     },
     "colContinueBoxPlot": {
       "text": "Box plot"
@@ -6384,6 +6770,26 @@
       "fieldLabel": "Identification method"
     }
   },
+  "viewers/detailedvalue/DetailedValueView": {
+    "btnWordWrap": {
+      "tooltip": "Wrap text"
+    },
+    "mniCopySelection": {
+      "text": "Copy"
+    },
+    "mniJSON": {
+      "text": "JSON"
+    },
+    "mniMarkdown": {
+      "text": "Markdown"
+    },
+    "mniPlainText": {
+      "text": "Text"
+    },
+    "mniSelectAll": {
+      "text": "Выделить всё"
+    }
+  },
   "viewers/detailing/EmbeddedBrowseForm": {
     "mniGoToLine": {
       "text": "Go to row...",
@@ -6392,7 +6798,7 @@
   },
   "viewers/detailing/StubView": {
     "lblStubView": {
-      "text": "Select the cell to visualise its data"
+      "text": "Select a cell to visualize its data"
     }
   },
   "viewers/fastpreview/FastPreviewForm": {
@@ -6463,6 +6869,9 @@
     },
     "mniMoveUp": {
       "text": "Move up"
+    },
+    "mniShowDetailedValue": {
+      "text": "Показать полностью..."
     }
   },
   "viewers/format/CustomFormatPanel": {
@@ -6862,6 +7271,75 @@
       "fieldLabel": "Interval boundaries rounding"
     }
   },
+  "viewers/variables/VariablesFormat": {
+    "colDisplayName": {
+      "text": "Fields"
+    },
+    "colSourceVariableIndex": {
+      "text": "No"
+    },
+    "mniMoveDown": {
+      "text": "Переместить вниз",
+      "tooltip": "Переместить вниз"
+    },
+    "mniMoveUp": {
+      "text": "Переместить вверх",
+      "tooltip": "Переместить вверх"
+    },
+    "mniResetFormats": {
+      "text": "Восстановить формат всех переменных"
+    },
+    "mniRestoreOrder": {
+      "text": "Восстановить порядок переменных"
+    }
+  },
+  "viewers/variables/VariablesView": {
+    "btnDataGridDataTypeIcon": {
+      "tooltip": "Data types"
+    },
+    "btnDataGridFormat": {
+      "text": "Format",
+      "tooltip": "Format..."
+    },
+    "btnDataGridShowNulls": {
+      "tooltip": "Show null values"
+    },
+    "btnShowRecNo": {
+      "tooltip": "Record number"
+    },
+    "btnShowRowNo": {
+      "tooltip": "Row number"
+    },
+    "colDescription": {
+      "text": "Description"
+    },
+    "colDisplayName": {
+      "text": "Метка"
+    },
+    "colFormattedValue": {
+      "text": "Value"
+    },
+    "colName": {
+      "text": "Name"
+    },
+    "colRecNumber": {
+      "text": "No",
+      "tooltip": "Row number"
+    },
+    "colRowNumberer": {
+      "text": "#",
+      "tooltip": "Row number"
+    },
+    "mniShowDetailedValue": {
+      "text": "Показать значение"
+    },
+    "pnlDetailedValue": {
+      "title": "Value"
+    },
+    "pnlVariables": {
+      "title": "Variables"
+    }
+  },
   "wizards/code/CodeConsole": {
     "grdConsole": {
       "title": "Console"
@@ -7127,6 +7605,9 @@
     },
     "edtSSLParams": {
       "fieldLabel": "SSL settings"
+    },
+    "pedSecretName.valueConfig": {
+      "emptyText": "Выберите из списка"
     }
   },
   "wizards/connection/DBConnectionParamsAdditional": {
@@ -7135,8 +7616,17 @@
     }
   },
   "wizards/connection/DWConnectionParams": {
+    "btnGetSQLScript": {
+      "text": "Получить SQL-скрипт",
+      "tooltip": "Получить SQL-скрипт создания необходимой структуры метаданных для Loginom DWH 7.0"
+    },
     "cntDWConnectionParams": {
       "title": "Parameters of Data Warehouse"
+    }
+  },
+  "wizards/connection/IBConnectionParams": {
+    "cntIBConnectionParams": {
+      "title": "Параметры Firebird"
     }
   },
   "wizards/connection/InterbasePathForm": {
@@ -7851,9 +8341,6 @@
     },
     "cardWizardPanel": {
       "title": "Stage"
-    },
-    "pnlWizardForm": {
-      "title": "Wizard"
     }
   }
 }
